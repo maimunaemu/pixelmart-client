@@ -6,7 +6,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { AuthFrame } from "@/components/auth/auth-frame";
 import { authClient } from "@/lib/auth-client";
-import { dashboardPath, getRole, safeRedirectTo } from "@/lib/auth-utils";
+import { getRole, safeRedirectTo } from "@/lib/auth-utils";
 import { toast } from "sonner";
 import { AuthLoading } from "./auth-loading";
 
