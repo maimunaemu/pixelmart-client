@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Instagram, X } from "lucide-react";
+import { ArrowUpRight, Mail, X } from "lucide-react";
 
 const footerLinks = [
   { href: "/explore", label: "Explore products" },
@@ -66,13 +66,11 @@ export function SiteFooter() {
               <X className="size-4" />
             </a>
             <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="PixelMart on Instagram"
+              href="mailto:hello@pixelmart.example"
+              aria-label="Email PixelMart"
               className="grid size-10 place-items-center rounded-full border border-border bg-background transition-colors hover:bg-accent"
             >
-              <Instagram className="size-4" />
+              <Mail className="size-4" />
             </a>
           </div>
         </div>
