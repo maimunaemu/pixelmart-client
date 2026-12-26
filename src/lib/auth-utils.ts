@@ -15,6 +15,15 @@ export function getRole(user: unknown): Role {
   return isRole(role) ? role : "buyer";
 }
 
+export function isBlocked(user: unknown): boolean {
+  return (
+    typeof user === "object" &&
+    user !== null &&
+    "status" in user &&
+    user.status === "blocked"
+  );
+}
+
 export function dashboardPath(role: Role) {
   return `/dashboard/${role}`;
 }
