@@ -47,6 +47,9 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             : dashboardPath(role);
           const active =
             pathname === href || (item.section && pathname.startsWith(`${href}/`));
+          const inactiveClass = mobile
+            ? "text-muted-foreground hover:bg-muted hover:text-foreground"
+            : "text-background/75 hover:bg-background/10 hover:text-background";
 
           return (
             <Link
@@ -55,8 +58,8 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               onClick={() => mobile && setMobileOpen(false)}
               className={`flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors ${
                 active
-                  ? "bg-foreground text-background"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  ? "bg-primary text-primary-foreground"
+                  : inactiveClass
               }`}
             >
               <Icon className="size-4" />
@@ -71,15 +74,15 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-[#f2f0eb]">
       <div className="flex min-h-screen">
-        <aside className="hidden w-64 shrink-0 flex-col border-r border-border bg-background px-4 py-5 md:flex">
+        <aside className="hidden w-64 shrink-0 flex-col bg-foreground px-4 py-5 text-background md:flex">
           <Link href="/" className="flex items-center gap-2.5 px-2">
-            <span className="grid size-9 place-items-center rounded-xl bg-foreground text-sm font-black text-background">
+            <span className="grid size-9 place-items-center rounded-xl bg-primary text-sm font-black text-primary-foreground">
               P.
             </span>
             <span className="text-lg font-bold tracking-tight">PixelMart</span>
           </Link>
           <div className="mt-9 px-3">
-            <p className="text-[10px] font-bold uppercase tracking-[0.17em] text-muted-foreground">
+            <p className="text-[10px] font-bold uppercase tracking-[0.17em] text-background/55">
               {role} workspace
             </p>
           </div>
@@ -87,7 +90,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           <button
             type="button"
             onClick={signOut}
-            className="flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium text-background/75 transition-colors hover:bg-background/10 hover:text-background"
           >
             <LogOut className="size-4" />
             Sign out

@@ -116,6 +116,31 @@
   animation: drift 5s ease-in-out infinite;
 }
 
+.auth-orbit {
+  position: absolute;
+  right: -12rem;
+  bottom: -14rem;
+  width: 30rem;
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 13%);
+  border-radius: 50%;
+  animation: orbit 55s linear infinite;
+  pointer-events: none;
+}
+
+.auth-orbit::before,
+.auth-orbit::after {
+  position: absolute;
+  inset: 2rem;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 50%;
+  content: "";
+}
+
+.auth-orbit::after {
+  inset: 5rem;
+}
+
 @keyframes orbit {
   to {
     transform: rotate(360deg);

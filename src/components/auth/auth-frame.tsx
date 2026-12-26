@@ -18,8 +18,9 @@ export function AuthFrame({
   return (
     <section className="page-shell py-10 sm:py-16">
       <div className="mx-auto grid max-w-5xl overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-[0_24px_70px_-48px_rgba(16,35,63,0.35)] md:grid-cols-[0.85fr_1.15fr]">
-        <aside className="flex min-h-56 flex-col justify-between bg-foreground p-7 text-background sm:p-9 md:min-h-[38rem]">
-          <div>
+        <aside className="relative isolate flex min-h-56 flex-col justify-between overflow-hidden bg-foreground p-7 text-background sm:p-9 md:min-h-[38rem]">
+          <div aria-hidden className="auth-orbit" />
+          <div className="relative z-10">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-background/60">
               {eyebrow}
             </p>
@@ -27,7 +28,7 @@ export function AuthFrame({
               Good ideas deserve good tools.
             </h2>
           </div>
-          <div className="mt-8 rounded-2xl border border-white/15 bg-white/5 p-5">
+          <div className="relative z-10 mt-8 rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur-sm">
             <span className="text-xs font-medium text-background/60">
               A small reminder
             </span>
