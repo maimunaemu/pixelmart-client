@@ -1,0 +1,150 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
+import { ArrowUpRight, LayoutDashboard, LogOut, Menu, Store, X } from "lucide-react";
+import { toast } from "sonner";
+import { authClient } from "@/lib/auth-client";
+import { dashboardPath, getRole } from "@/lib/auth-utils";
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/explore", label: "Explore products" },
+  { href: "/become-a-seller", label: "Become a seller" },
+];
+
+export function SiteHeader() {
+  const { data: session, isPending } = authClient.useSession();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
+
+  async function signOut() {
+    const result = await authClient.signOut();
+    if (result.error) {
+      toast.error(result.error.message || "Could not sign out. Please try again.");
+      return;
+    }
+
+    toast.success("You’re signed out.");
+    setMenuOpen(false);
+    router.push("/");
+  }
+
+  function renderAuthActions(mobile = false) {
+    if (isPending) {
+      return <div aria-label="Loading account" className="h-10 w-32 animate-pulse rounded-full bg-muted" />;
+    }
+
+    if (session?.user) {
+      const role = getRole(session.user);
+      return (
+        <div className={mobile ? "grid gap-2" : "flex items-center gap-2"}>
+          <Link
+            href={dashboardPath(role)}
+            onClick={() => setMenuOpen(false)}
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-border px-4 text-sm font-semibold transition-colors hover:bg-muted"
+          >
+            <LayoutDashboard className="size-4" />
+            Dashboard
+          </Link>
+          <button
+            type="button"
+            onClick={signOut}
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            <LogOut className="size-4" />
+            Sign out
+          </button>
+        </div>
+      );
+    }
+
+    return (
+      <div className={mobile ? "grid gap-2" : "flex items-center gap-2"}>
+        <Link
+          href="/login"
+          onClick={() => setMenuOpen(false)}
+          className="inline-flex h-10 items-center justify-center rounded-full px-4 text-sm font-semibold transition-colors hover:bg-muted"
+        >
+          Log in
+        </Link>
+        <Link
+          href="/register"
+          onClick={() => setMenuOpen(false)}
+          className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+        >
+          Join PixelMart
+          <ArrowUpRight className="size-4" />
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/95 backdrop-blur">
+      <div className="page-shell flex h-[4.5rem] items-center justify-between gap-6">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="PixelMart home">
+          <span className="grid size-9 place-items-center rounded-xl bg-foreground text-sm font-black text-background">
+            P.
+          </span>
+          <span className="text-lg font-bold tracking-tight">PixelMart</span>
+        </Link>
+
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+          {links.map((link) => {
+            const active =
+              link.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                  active
+                    ? "bg-accent text-accent-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="hidden items-center lg:flex">{renderAuthActions()}</div>
+
+        <button
+          type="button"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+          className="grid size-10 place-items-center rounded-full border border-border lg:hidden"
+        >
+          {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+        </button>
+      </div>
+
+      {menuOpen && (
+        <div className="border-t border-border bg-background px-4 pb-5 pt-3 lg:hidden">
+          <nav className="mx-auto grid max-w-6xl gap-1" aria-label="Mobile navigation">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="flex h-11 items-center gap-2 rounded-xl px-3 text-sm font-medium hover:bg-muted"
+              >
+                {link.href === "/become-a-seller" && <Store className="size-4" />}
+                {link.label}
+              </Link>
+            ))}
+            <div className="mt-2 border-t border-border pt-3">{renderAuthActions(true)}</div>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
