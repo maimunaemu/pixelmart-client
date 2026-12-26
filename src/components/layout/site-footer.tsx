@@ -11,23 +11,23 @@ const footerLinks = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-border bg-[#f0eee8]">
+    <footer className="mt-auto border-t border-foreground/10 bg-foreground text-background">
       <div className="page-shell grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr] md:py-14">
         <div className="max-w-sm">
           <Link href="/" className="flex w-fit items-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-xl bg-foreground text-sm font-black text-background">
+            <span className="grid size-9 place-items-center rounded-xl bg-primary text-sm font-black text-primary-foreground">
               P.
             </span>
             <span className="text-lg font-bold tracking-tight">PixelMart</span>
           </Link>
-          <p className="mt-4 text-sm leading-6 text-muted-foreground">
+          <p className="mt-4 text-sm leading-6 text-background/70">
             A considered marketplace for useful digital goods, built around the
             people who make them.
           </p>
         </div>
 
         <div>
-          <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
+          <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-background/55">
             Explore
           </h2>
           <ul className="mt-4 grid gap-3">
@@ -35,7 +35,7 @@ export function SiteFooter() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="inline-flex items-center gap-1 text-sm font-medium hover:text-primary"
+                  className="inline-flex items-center gap-1 text-sm font-medium text-background/85 hover:text-primary"
                 >
                   {link.label}
                   <ArrowUpRight className="size-3.5 opacity-50" />
@@ -46,11 +46,11 @@ export function SiteFooter() {
         </div>
 
         <div className="md:justify-self-end">
-          <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
+          <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-background/55">
             Say hello
           </h2>
           <a
-            className="mt-4 inline-block text-sm font-semibold hover:text-primary"
+            className="mt-4 inline-block text-sm font-semibold text-background/90 hover:text-primary"
             href="mailto:hello@pixelmart.example"
           >
             hello@pixelmart.example
@@ -61,22 +61,22 @@ export function SiteFooter() {
               target="_blank"
               rel="noreferrer"
               aria-label="PixelMart on X"
-              className="grid size-10 place-items-center rounded-full border border-border bg-background transition-colors hover:bg-accent"
+              className="grid size-10 place-items-center rounded-full border border-background/20 bg-background/5 transition-colors hover:bg-background/15"
             >
               <X className="size-4" />
             </a>
             <a
               href="mailto:hello@pixelmart.example"
               aria-label="Email PixelMart"
-              className="grid size-10 place-items-center rounded-full border border-border bg-background transition-colors hover:bg-accent"
+              className="grid size-10 place-items-center rounded-full border border-background/20 bg-background/5 transition-colors hover:bg-background/15"
             >
               <Mail className="size-4" />
             </a>
           </div>
         </div>
       </div>
-      <div className="border-t border-border/80">
-        <div className="page-shell flex flex-col gap-2 py-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-background/15">
+        <div className="page-shell flex flex-col gap-2 py-4 text-xs text-background/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} PixelMart. Made for makers.</p>
           <p>Digital goods, thoughtfully shared.</p>
         </div>

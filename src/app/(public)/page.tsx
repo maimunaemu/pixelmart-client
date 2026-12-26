@@ -43,8 +43,11 @@ const highlights = [
 export default function HomePage() {
   return (
     <div>
-      <section className="overflow-hidden border-b border-border">
-        <div className="page-shell grid min-h-[38rem] items-center gap-12 py-16 lg:grid-cols-[1fr_0.88fr] lg:py-20">
+      <section className="relative isolate overflow-hidden border-b border-border bg-[#f0eee8]">
+        <div aria-hidden className="hero-orbit">
+          <span className="hero-orbit__marker" />
+        </div>
+        <div className="page-shell relative z-10 grid min-h-[38rem] items-center gap-12 py-16 lg:grid-cols-[1fr_0.88fr] lg:py-20">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -103,7 +106,7 @@ export default function HomePage() {
             transition={{ duration: 0.55, delay: 0.1, ease: "easeOut" }}
             className="relative mx-auto w-full max-w-[34rem]"
           >
-            <div className="relative aspect-[1.04/1] rounded-[2rem] border border-[#dcd7ce] bg-[#eeeae2] p-5 sm:p-7">
+            <div className="relative aspect-[1.04/1] rounded-[2rem] border border-[#dcd7ce] bg-[#eeeae2] p-5 shadow-[0_35px_80px_-60px_rgba(16,35,63,0.5)] sm:p-7">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
