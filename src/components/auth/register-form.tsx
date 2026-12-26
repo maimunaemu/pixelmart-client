@@ -192,6 +192,7 @@ export function RegisterForm() {
           <input
             required
             minLength={6}
+            maxLength={128}
             type="password"
             autoComplete="new-password"
             value={password}
