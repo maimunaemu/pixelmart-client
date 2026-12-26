@@ -27,7 +27,7 @@ export default async function ExplorePage({
         />
         <button
           type="submit"
-          className="h-12 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+          className="h-12 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-[#ad4528]"
         >
           Search
         </button>

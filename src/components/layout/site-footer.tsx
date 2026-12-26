@@ -35,7 +35,7 @@ export function SiteFooter() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="inline-flex items-center gap-1 text-sm font-medium text-background/85 hover:text-primary"
+                  className="inline-flex items-center gap-1 text-sm font-medium text-background/85 hover:text-background"
                 >
                   {link.label}
                   <ArrowUpRight className="size-3.5 opacity-50" />
@@ -50,7 +50,7 @@ export function SiteFooter() {
             Say hello
           </h2>
           <a
-            className="mt-4 inline-block text-sm font-semibold text-background/90 hover:text-primary"
+            className="mt-4 inline-block text-sm font-semibold text-background/90 hover:text-background"
             href="mailto:hello@pixelmart.example"
           >
             hello@pixelmart.example
