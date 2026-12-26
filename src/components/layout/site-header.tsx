@@ -40,11 +40,11 @@ export function SiteHeader() {
     if (session?.user) {
       const role = getRole(session.user);
       return (
-        <div className={mobile ? "grid gap-2" : "flex items-center gap-2"}>
+        <div className={mobile ? "grid gap-2" : "flex items-center gap-1 lg:gap-2"}>
           <Link
             href={dashboardPath(role)}
             onClick={() => setMenuOpen(false)}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-border px-4 text-sm font-semibold transition-colors hover:bg-muted"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-border px-3 text-xs font-semibold transition-colors hover:bg-muted lg:px-4 lg:text-sm"
           >
             <LayoutDashboard className="size-4" />
             Dashboard
@@ -52,7 +52,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={signOut}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-full px-3 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:px-4 lg:text-sm"
           >
             <LogOut className="size-4" />
             Sign out
@@ -62,20 +62,20 @@ export function SiteHeader() {
     }
 
     return (
-      <div className={mobile ? "grid gap-2" : "flex items-center gap-2"}>
+      <div className={mobile ? "grid gap-2" : "flex items-center gap-1 lg:gap-2"}>
         <Link
           href="/login"
           onClick={() => setMenuOpen(false)}
-          className="inline-flex h-10 items-center justify-center rounded-full px-4 text-sm font-semibold transition-colors hover:bg-muted"
+          className="inline-flex h-10 items-center justify-center rounded-full px-2 text-xs font-semibold transition-colors hover:bg-muted lg:px-4 lg:text-sm"
         >
           Log in
         </Link>
         <Link
           href="/register"
           onClick={() => setMenuOpen(false)}
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-primary px-3 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 lg:gap-2 lg:px-5 lg:text-sm"
         >
-          Join PixelMart
+          Register
           <ArrowUpRight className="size-4" />
         </Link>
       </div>
@@ -84,7 +84,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/80 bg-background/95 backdrop-blur">
-      <div className="page-shell flex h-[4.5rem] items-center justify-between gap-6">
+      <div className="page-shell flex h-[4.5rem] items-center justify-between gap-3 lg:gap-6">
         <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="PixelMart home">
           <span className="grid size-9 place-items-center rounded-xl bg-foreground text-sm font-black text-background">
             P.
@@ -92,7 +92,7 @@ export function SiteHeader() {
           <span className="text-lg font-bold tracking-tight">PixelMart</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-0.5 md:flex lg:gap-1" aria-label="Main navigation">
           {links.map((link) => {
             const active =
               link.href === "/"
@@ -102,7 +102,7 @@ export function SiteHeader() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                className={`rounded-full px-2 py-2 text-xs font-medium transition-colors lg:px-4 lg:text-sm ${
                   active
                     ? "bg-accent text-accent-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -114,21 +114,21 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="hidden items-center lg:flex">{renderAuthActions()}</div>
+        <div className="hidden items-center md:flex">{renderAuthActions()}</div>
 
         <button
           type="button"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
-          className="grid size-10 place-items-center rounded-full border border-border lg:hidden"
+          className="grid size-10 place-items-center rounded-full border border-border md:hidden"
         >
           {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
       </div>
 
       {menuOpen && (
-        <div className="border-t border-border bg-background px-4 pb-5 pt-3 lg:hidden">
+        <div className="border-t border-border bg-background px-4 pb-5 pt-3 md:hidden">
           <nav className="mx-auto grid max-w-6xl gap-1" aria-label="Mobile navigation">
             {links.map((link) => (
               <Link
