@@ -2,19 +2,21 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import {
   ArrowUpRight,
   LayoutDashboard,
   LogOut,
   Menu,
+  ShoppingBasket,
   Store,
   UserRound,
   X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
+import { cartUpdateEvent, readCart } from "@/lib/cart";
 import { dashboardPath, getRole } from "@/lib/auth-utils";
 
 const links = [
@@ -27,8 +29,26 @@ export function SiteHeader() {
   const { data: session, isPending } = authClient.useSession();
   const [menuOpen, setMenuOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
   const pathname = usePathname();
   const router = useRouter();
+
+  useEffect(() => {
+    function updateCartCount() {
+      try {
+        setCartCount(readCart().reduce((count, item) => count + item.quantity, 0));
+      } catch (error) {
+        toast.error(error instanceof Error ? error.message : "The cart could not be read.");
+      }
+    }
+    updateCartCount();
+    window.addEventListener(cartUpdateEvent, updateCartCount);
+    window.addEventListener("storage", updateCartCount);
+    return () => {
+      window.removeEventListener(cartUpdateEvent, updateCartCount);
+      window.removeEventListener("storage", updateCartCount);
+    };
+  }, []);
 
   async function signOut() {
     const result = await authClient.signOut();
@@ -173,7 +193,14 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="hidden items-center md:flex">{renderAuthActions()}</div>
+        <div className="hidden items-center gap-2 md:flex">
+          <Link href="/cart" className="inline-flex h-10 items-center gap-2 rounded-full px-3 text-sm font-semibold transition-colors hover:bg-muted">
+            <ShoppingBasket className="size-4" />
+            Cart
+            {cartCount > 0 && <span className="grid min-w-5 place-items-center rounded-full bg-primary px-1.5 py-0.5 text-[10px] text-primary-foreground">{cartCount}</span>}
+          </Link>
+          {renderAuthActions()}
+        </div>
 
         <button
           type="button"
@@ -200,6 +227,14 @@ export function SiteHeader() {
                 {link.label}
               </Link>
             ))}
+            <Link
+              href="/cart"
+              onClick={() => setMenuOpen(false)}
+              className="flex h-11 items-center gap-2 rounded-xl px-3 text-sm font-medium hover:bg-muted"
+            >
+              <ShoppingBasket className="size-4" /> Cart
+              {cartCount > 0 && <span className="ml-auto rounded-full bg-primary px-2 py-0.5 text-[10px] text-primary-foreground">{cartCount}</span>}
+            </Link>
             <div className="mt-2 border-t border-border pt-3">{renderAuthActions(true)}</div>
           </nav>
         </div>
