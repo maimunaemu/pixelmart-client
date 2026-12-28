@@ -24,7 +24,7 @@ export default function ErrorPage({
         </p>
         <div className="mt-6 flex justify-center gap-3">
           <Button onClick={reset}>Try again</Button>
-          <Button render={<Link href="/" />} variant="outline">
+          <Button nativeButton={false} render={<Link href="/" />} variant="outline">
             Go home
           </Button>
         </div>

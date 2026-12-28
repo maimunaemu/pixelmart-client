@@ -16,10 +16,10 @@ export default function UnauthorizedPage() {
           blocked. If you think this is a mistake, contact the PixelMart team.
         </p>
         <div className="mt-6 flex justify-center gap-3">
-          <Button render={<Link href="/" />} variant="outline">
+          <Button nativeButton={false} render={<Link href="/" />} variant="outline">
             Back home
           </Button>
-          <Button render={<Link href="/profile" />}>View profile</Button>
+          <Button nativeButton={false} render={<Link href="/profile" />}>View profile</Button>
         </div>
       </div>
     </section>

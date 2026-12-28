@@ -15,7 +15,7 @@ export default function NotFound() {
           The link may be old or the page may have moved. Let’s find your way
           back.
         </p>
-        <Button render={<Link href="/" />} className="mt-6">
+        <Button nativeButton={false} render={<Link href="/" />} className="mt-6">
           Back to PixelMart
         </Button>
       </div>
