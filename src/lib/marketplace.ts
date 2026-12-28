@@ -5,6 +5,7 @@ export type Creator = {
   name: string;
   image?: string | null;
   bio?: string | null;
+  publishedProducts?: number;
 };
 
 export type Product = {
@@ -16,6 +17,7 @@ export type Product = {
   categoryName: string;
   thumbnail: string;
   previewImages: string[];
+  tags: string[];
   price: number;
   discountPrice: number | null;
   fileType: string;
@@ -28,6 +30,7 @@ export type Product = {
   rejectionReason?: string;
   creator?: Creator;
   createdAt?: string;
+  updatedAt?: string;
 };
 
 export type Category = {
@@ -66,6 +69,7 @@ export function parseProduct(value: unknown): Product {
         name: creatorValue.name,
         image: typeof creatorValue.image === "string" ? creatorValue.image : null,
         bio: typeof creatorValue.bio === "string" ? creatorValue.bio : null,
+        publishedProducts: optionalNumber(creatorValue.publishedProducts),
       }
     : undefined;
   return {
@@ -78,6 +82,9 @@ export function parseProduct(value: unknown): Product {
     thumbnail: product.thumbnail,
     previewImages: Array.isArray(product.previewImages)
       ? product.previewImages.filter((image): image is string => typeof image === "string")
+      : [],
+    tags: Array.isArray(product.tags)
+      ? product.tags.filter((tag): tag is string => typeof tag === "string")
       : [],
     price: product.price,
     discountPrice:
@@ -92,6 +99,7 @@ export function parseProduct(value: unknown): Product {
     rejectionReason: optionalString(product.rejectionReason),
     creator,
     createdAt: optionalString(product.createdAt),
+    updatedAt: optionalString(product.updatedAt),
   };
 }
 
@@ -150,6 +158,7 @@ export function readCreatorList(value: unknown): Creator[] {
       id: creator.id,
       name: creator.name,
       image: typeof creator.image === "string" ? creator.image : null,
+      publishedProducts: optionalNumber(creator.publishedProducts),
     };
   });
 }
@@ -160,6 +169,8 @@ export function readProductReviews(value: unknown): Array<{
   comment: string;
   reviewerName: string;
   createdAt?: string;
+  productId?: string;
+  productName?: string;
 }> {
   const root = readRecord(value);
   if (!Array.isArray(root.reviews) || !root.reviews.every(isRecord)) {
@@ -175,6 +186,8 @@ export function readProductReviews(value: unknown): Array<{
       comment: review.comment,
       reviewerName: typeof review.reviewerName === "string" ? review.reviewerName : "PixelMart buyer",
       createdAt: typeof review.createdAt === "string" ? review.createdAt : undefined,
+      productId: typeof review.productId === "string" ? review.productId : undefined,
+      productName: typeof review.productName === "string" ? review.productName : undefined,
     };
   });
 }

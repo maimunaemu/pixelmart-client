@@ -246,6 +246,12 @@ export function ProductDetail({ productId }: { productId: string }) {
             <h2 className="text-lg font-semibold">About this product</h2>
             <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-muted-foreground">{product.description}</p>
             {product.fileSize ? <p className="mt-4 text-xs text-muted-foreground">Download size: {(product.fileSize / 1024 / 1024).toFixed(2)} MB</p> : null}
+            {product.updatedAt && <p className="mt-2 text-xs text-muted-foreground">Last updated {displayDate(product.updatedAt)}</p>}
+            {product.tags.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-2" aria-label="Product tags">
+                {product.tags.map((tag) => <span key={tag} className="rounded-full border border-border bg-card px-3 py-1 text-xs text-muted-foreground">{tag}</span>)}
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -240,6 +240,7 @@ function Overview({ role, payload }: { role: Role; payload: unknown }) {
   const stats = readRecord(root.stats, "Dashboard statistics");
   if (role === "buyer") {
     const orders = Array.isArray(root.recentOrders) ? root.recentOrders.filter((item): item is Row => typeof item === "object" && item !== null) : [];
+    const downloads = Array.isArray(root.recentDownloads) ? root.recentDownloads.filter((item): item is Row => typeof item === "object" && item !== null) : [];
     return (
       <div className="grid gap-6">
         <StatCards stats={[
@@ -252,10 +253,19 @@ function Overview({ role, payload }: { role: Role; payload: unknown }) {
           <h2 className="text-lg font-semibold">Recent purchases</h2>
           <div className="mt-4"><Table columns={[
             { label: "Date", render: (row) => displayDate(row.createdAt) },
-            { label: "Order", render: (row) => text(row._id) },
+            { label: "Order ID", render: (row) => text(row._id) },
+            { label: "Transaction", render: (row) => <span className="break-all font-mono text-xs">{text(row.transactionId)}</span> },
             { label: "Status", render: (row) => <Status value={row.status} /> },
             { label: "Amount", render: (row) => money(row.amount) },
           ]} rows={orders} /></div>
+        </section>
+        <section className="rounded-2xl border border-border bg-background p-5 sm:p-6">
+          <h2 className="text-lg font-semibold">Recently accessed downloads</h2>
+          <div className="mt-4"><Table columns={[
+            { label: "Downloaded", render: (row) => displayDate(row.downloadedAt) },
+            { label: "Product", render: (row) => text(row.productName) },
+            { label: "Access", render: (row) => <a href={`/api/products/${encodeURIComponent(text(row.productId, ""))}/download`} className="font-semibold text-primary hover:underline">Download again</a> },
+          ]} rows={downloads} /></div>
         </section>
       </div>
     );
@@ -521,6 +531,8 @@ function DashboardSection({
   if (role === "buyer" && section === "purchases") {
     columns.push(
       { label: "Order date", render: (row) => displayDate(row.createdAt) },
+      { label: "Order ID", render: (row) => <span className="break-all font-mono text-xs">{text(row._id)}</span> },
+      { label: "Transaction", render: (row) => <span className="break-all font-mono text-xs">{text(row.transactionId)}</span> },
       { label: "Items", render: (row) => Array.isArray(row.items) ? row.items.map((item) => text(childRecord(item).name)).join(", ") : "—" },
       { label: "Total", render: (row) => money(row.amount) },
       { label: "Status", render: (row) => <Status value={row.status} /> },

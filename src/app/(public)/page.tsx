@@ -35,11 +35,13 @@ function ProductSection({
   title,
   products,
   error,
+  limit = 4,
 }: {
   eyebrow: string;
   title: string;
   products: Product[];
   error?: string;
+  limit?: number;
 }) {
   return (
     <section className="page-shell py-14 sm:py-18">
@@ -55,7 +57,7 @@ function ProductSection({
       <SectionError message={error} />
       {products.length > 0 ? (
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {products.slice(0, 4).map((product) => <ProductCard key={product._id} product={product} />)}
+          {products.slice(0, limit).map((product) => <ProductCard key={product._id} product={product} />)}
         </div>
       ) : !error ? (
         <p className="mt-8 rounded-2xl border border-dashed border-border bg-card p-8 text-center text-sm text-muted-foreground">
@@ -102,7 +104,7 @@ export default function HomePage() {
       load("recent", "/products/recent", (value) => readProductList(value).products, setRecent),
       load("categories", "/categories", readCategories, setCategories),
       load("creators", "/products/featured-creators", readCreatorList, setCreators),
-      load("reviews", "/reviews?limit=3", readProductReviews, setReviews),
+      load("reviews", "/reviews?limit=4", readProductReviews, setReviews),
     ]).finally(() => {
       if (!controller.signal.aborted) setLoading(false);
     });
@@ -208,7 +210,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <ProductSection eyebrow="Picked for the shelf" title="Fresh finds from creators." products={featured} error={errors.featured} />
+      <ProductSection eyebrow="Picked for the shelf" title="Fresh finds from creators." products={featured} error={errors.featured} limit={6} />
       <section className="border-y border-border bg-[#f0eee8]">
         <div className="page-shell grid gap-8 py-12 md:grid-cols-[0.8fr_1.2fr] md:items-center md:py-16">
           <div><p className="text-xs font-bold uppercase tracking-[0.15em] text-primary">Made for thoughtful work</p><h2 className="mt-3 max-w-md text-3xl font-semibold leading-tight tracking-tight">Useful things. Real people behind them.</h2></div>
@@ -217,7 +219,7 @@ export default function HomePage() {
           </ul>
         </div>
       </section>
-      <ProductSection eyebrow="Popular this week" title="Made things people love." products={trending} error={errors.trending} />
+      <ProductSection eyebrow="Popular this week" title="Made things people love." products={trending} error={errors.trending} limit={6} />
       <ProductSection eyebrow="Just added" title="New to the marketplace." products={recent} error={errors.recent} />
 
       <section className="border-y border-border bg-card">
@@ -229,7 +231,7 @@ export default function HomePage() {
             {creators.map((creator) => (
               <Link key={creator.id} href={`/sellers/${encodeURIComponent(creator.id ?? "")}`} className="flex items-center gap-4 rounded-2xl border border-border bg-background p-4 transition-colors hover:bg-muted">
                 {creator.image ? <Image src={creator.image} alt="" width={48} height={48} unoptimized className="size-12 rounded-full object-cover" /> : <span className="grid size-12 place-items-center rounded-full bg-accent font-bold text-accent-foreground">{creator.name.charAt(0).toUpperCase()}</span>}
-                <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{creator.name}</span><span className="text-xs text-muted-foreground">View creator’s products</span></span>
+                <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{creator.name}</span><span className="text-xs text-muted-foreground">{creator.publishedProducts ?? 0} published products</span></span>
                 <ArrowUpRight className="size-4 shrink-0" />
               </Link>
             ))}
@@ -243,7 +245,7 @@ export default function HomePage() {
         <h2 className="mt-3 text-3xl font-semibold tracking-tight">What buyers say about the work.</h2>
         <SectionError message={errors.reviews} />
         {reviews.length > 0 ? (
-          <div className="mt-7 grid gap-4 md:grid-cols-3">
+          <div className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {reviews.map((review, index) => (
               <article key={review._id ?? `${review.reviewerName}-${index}`} className="rounded-2xl border border-border bg-card p-5">
                 <div className="flex items-center gap-1 text-primary" aria-label={`${review.rating} out of 5 stars`}>
@@ -251,6 +253,11 @@ export default function HomePage() {
                 </div>
                 <p className="mt-3 text-sm leading-6">“{review.comment}”</p>
                 <p className="mt-5 text-xs font-semibold text-muted-foreground">{review.reviewerName}</p>
+                {review.productId && review.productName && (
+                  <Link href={`/products/${encodeURIComponent(review.productId)}`} className="mt-2 block truncate text-xs font-semibold text-primary hover:underline">
+                    {review.productName}
+                  </Link>
+                )}
               </article>
             ))}
           </div>
