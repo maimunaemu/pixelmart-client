@@ -8,19 +8,8 @@ import { AuthFrame } from "@/components/auth/auth-frame";
 import { AuthLoading } from "@/components/auth/auth-loading";
 import { authClient } from "@/lib/auth-client";
 import { getRole, safeRedirectTo } from "@/lib/auth-utils";
+import { uploadImageToImgbb } from "@/lib/imgbb";
 import { toast } from "sonner";
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
-}
-
-function getUploadedImageUrl(value: unknown): string | null {
-  if (!isRecord(value) || !isRecord(value.data)) {
-    return null;
-  }
-
-  return typeof value.data.url === "string" ? value.data.url : null;
-}
 
 export function RegisterForm() {
   const { data: session, isPending: sessionPending } = authClient.useSession();
@@ -44,38 +33,9 @@ export function RegisterForm() {
     const file = event.target.files?.[0];
     if (!file) return;
 
-    if (!file.type.startsWith("image/")) {
-      toast.error("Choose an image file.");
-      return;
-    }
-
-    const apiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY;
-    if (!apiKey) {
-      toast.error("Image upload is not configured. Paste an image URL instead.");
-      return;
-    }
-
-    if (file.size > 10 * 1024 * 1024) {
-      toast.error("Choose an image smaller than 10 MB.");
-      return;
-    }
-
     setUploading(true);
     try {
-      const formData = new FormData();
-      formData.append("image", file);
-      const response = await fetch(
-        `https://api.imgbb.com/1/upload?key=${encodeURIComponent(apiKey)}`,
-        { method: "POST", body: formData },
-      );
-      const payload: unknown = await response.json();
-      const uploadedUrl = getUploadedImageUrl(payload);
-
-      if (!response.ok || !uploadedUrl) {
-        throw new Error("The image could not be uploaded.");
-      }
-
-      setImageUrl(uploadedUrl);
+      setImageUrl(await uploadImageToImgbb(file));
       toast.success("Profile photo uploaded.");
     } catch (error) {
       toast.error(

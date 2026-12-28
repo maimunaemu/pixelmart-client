@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { apiJson, isRecord, readRecord } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import { getRole } from "@/lib/auth-utils";
+import { uploadImageToImgbb } from "@/lib/imgbb";
 import { toast } from "sonner";
 
 type Category = { id: string; name: string };
@@ -98,12 +99,26 @@ function defaultContentType(file: File) {
   return type || (fileTypeFromName(file.name) === "zip" ? "application/zip" : "");
 }
 
+function secureImageUrls(value: string) {
+  return value.split(/\r?\n/).map((url) => url.trim()).filter(Boolean).map((url) => {
+    try {
+      if (new URL(url).protocol !== "https:") throw new Error();
+    } catch {
+      throw new Error("Image URLs must use HTTPS.");
+    }
+    return url;
+  });
+}
+
 export function SellerProductForm({ productId }: { productId?: string }) {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
   const [values, setValues] = useState<ProductFields>(emptyFields);
   const [categories, setCategories] = useState<Category[]>([]);
   const [file, setFile] = useState<File | null>(null);
+  const [thumbnailFile, setThumbnailFile] = useState<File | null>(null);
+  const [previewFiles, setPreviewFiles] = useState<File[]>([]);
+  const [fileAlreadyUploaded, setFileAlreadyUploaded] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [savedProductId, setSavedProductId] = useState(productId ?? "");
@@ -128,6 +143,8 @@ export function SellerProductForm({ productId }: { productId?: string }) {
             cache: "no-store",
           });
           setValues(loadedFields(productPayload));
+          const loadedProduct = readRecord(readRecord(productPayload).product, "Product");
+          setFileAlreadyUploaded(typeof loadedProduct.fileSize === "number" && loadedProduct.fileSize > 0);
         } else if (loadedCategories[0]) {
           setValues((current) => ({ ...current, categoryId: loadedCategories[0].id }));
         }
@@ -149,8 +166,38 @@ export function SellerProductForm({ productId }: { productId?: string }) {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!savedProductId && !file) {
+    if (!fileAlreadyUploaded && !file) {
       toast.error("Add the digital file before submitting this product.");
+      return;
+    }
+    if (!thumbnailFile && !values.thumbnail.trim()) {
+      toast.error("Upload a thumbnail image or provide its HTTPS URL.");
+      return;
+    }
+    let existingPreviewUrls: string[];
+    try {
+      existingPreviewUrls = secureImageUrls(values.previewImages);
+    } catch (cause) {
+      toast.error(cause instanceof Error ? cause.message : "Preview image URLs must use HTTPS.");
+      return;
+    }
+    if (previewFiles.length === 0 && existingPreviewUrls.length === 0) {
+      toast.error("Upload at least one preview image or provide an HTTPS URL.");
+      return;
+    }
+    const tags = values.tags.split(",").map((tag) => tag.trim()).filter(Boolean);
+    if (tags.length === 0) {
+      toast.error("Add at least one product tag.");
+      return;
+    }
+    const price = Number(values.price);
+    const discountPrice = values.discountPrice.trim() ? Number(values.discountPrice) : null;
+    if (!Number.isFinite(price) || price <= 0 || price > 1000000) {
+      toast.error("Enter a regular price greater than zero.");
+      return;
+    }
+    if (discountPrice !== null && (!Number.isFinite(discountPrice) || discountPrice <= 0 || discountPrice >= price)) {
+      toast.error("Discount price must be greater than zero and lower than the regular price.");
       return;
     }
     if (file) {
@@ -168,16 +215,23 @@ export function SellerProductForm({ productId }: { productId?: string }) {
 
     setSaving(true);
     try {
+      const thumbnail = thumbnailFile
+        ? await uploadImageToImgbb(thumbnailFile)
+        : values.thumbnail.trim();
+      const previewImages = [
+        ...await Promise.all(previewFiles.map(uploadImageToImgbb)),
+        ...existingPreviewUrls,
+      ].filter((url, index, list) => list.indexOf(url) === index);
       const fields = {
         ...values,
         name: values.name.trim(),
         shortDescription: values.shortDescription.trim(),
         description: values.description.trim(),
-        thumbnail: values.thumbnail.trim(),
-        price: Number(values.price),
-        discountPrice: values.discountPrice.trim() ? Number(values.discountPrice) : null,
-        previewImages: values.previewImages.split(/\r?\n/).map((url) => url.trim()).filter(Boolean),
-        tags: values.tags.split(",").map((tag) => tag.trim()).filter(Boolean),
+        thumbnail,
+        price,
+        discountPrice,
+        previewImages,
+        tags,
       };
       let id = savedProductId;
       if (id) {
@@ -209,6 +263,7 @@ export function SellerProductForm({ productId }: { productId?: string }) {
           },
           body: file,
         });
+        setFileAlreadyUploaded(true);
       }
       toast.success("Product saved and submitted for review.");
       router.push("/dashboard/seller/products");
@@ -255,36 +310,38 @@ export function SellerProductForm({ productId }: { productId?: string }) {
           </label>
           <label className="grid gap-2 text-sm font-medium">
             File type
-            <select value={values.fileType} onChange={(event) => update("fileType", event.target.value)} className="h-11 rounded-xl border border-input bg-card px-3">
+            <select required value={values.fileType} onChange={(event) => update("fileType", event.target.value)} className="h-11 rounded-xl border border-input bg-card px-3">
               {Object.keys(fileContentTypes).map((type) => <option key={type} value={type}>{type.toUpperCase()}</option>)}
             </select>
           </label>
         </div>
         <label className="grid gap-2 text-sm font-medium">
-          Thumbnail image URL
-          <input required type="url" maxLength={2048} value={values.thumbnail} onChange={(event) => update("thumbnail", event.target.value)} placeholder="https://…" className="h-11 rounded-xl border border-input bg-card px-4" />
+          Thumbnail image
+          <input type="file" accept="image/*" onChange={(event) => setThumbnailFile(event.target.files?.[0] ?? null)} className="rounded-xl border border-dashed border-border bg-card p-3 text-sm" />
+          <input type="url" maxLength={2048} value={values.thumbnail} onChange={(event) => update("thumbnail", event.target.value)} placeholder="Existing or alternative HTTPS image URL" className="h-11 rounded-xl border border-input bg-card px-4" />
         </label>
         <label className="grid gap-2 text-sm font-medium">
-          Preview image URLs (one per line)
-          <textarea rows={3} value={values.previewImages} onChange={(event) => update("previewImages", event.target.value)} className="resize-y rounded-xl border border-input bg-card px-4 py-3" />
+          Preview images (at least one required)
+          <input type="file" accept="image/*" multiple onChange={(event) => setPreviewFiles(Array.from(event.target.files ?? []))} className="rounded-xl border border-dashed border-border bg-card p-3 text-sm" />
+          <textarea rows={3} value={values.previewImages} onChange={(event) => update("previewImages", event.target.value)} placeholder="Existing or alternative HTTPS image URLs, one per line" className="resize-y rounded-xl border border-input bg-card px-4 py-3" />
         </label>
         <div className="grid gap-5 sm:grid-cols-2">
           <label className="grid gap-2 text-sm font-medium">
             Price (BDT)
-            <input required type="number" min="0" max="1000000" step="0.01" value={values.price} onChange={(event) => update("price", event.target.value)} className="h-11 rounded-xl border border-input bg-card px-4" />
+            <input required type="number" min="0.01" max="1000000" step="0.01" value={values.price} onChange={(event) => update("price", event.target.value)} className="h-11 rounded-xl border border-input bg-card px-4" />
           </label>
           <label className="grid gap-2 text-sm font-medium">
             Discount price (optional)
-            <input type="number" min="0" max="1000000" step="0.01" value={values.discountPrice} onChange={(event) => update("discountPrice", event.target.value)} className="h-11 rounded-xl border border-input bg-card px-4" />
+            <input type="number" min="0.01" max="1000000" step="0.01" value={values.discountPrice} onChange={(event) => update("discountPrice", event.target.value)} className="h-11 rounded-xl border border-input bg-card px-4" />
           </label>
         </div>
         <label className="grid gap-2 text-sm font-medium">
           Tags (comma separated)
-          <input value={values.tags} onChange={(event) => update("tags", event.target.value)} placeholder="design, portfolio, template" className="h-11 rounded-xl border border-input bg-card px-4" />
+          <input required value={values.tags} onChange={(event) => update("tags", event.target.value)} placeholder="design, portfolio, template" className="h-11 rounded-xl border border-input bg-card px-4" />
         </label>
         <label className="grid gap-2 text-sm font-medium">
           Private digital file {savedProductId ? "(optional if unchanged)" : ""}
-          <input type="file" onChange={(event) => setFile(event.target.files?.[0] ?? null)} className="rounded-xl border border-dashed border-border bg-card p-3 text-sm" />
+          <input required={!fileAlreadyUploaded} type="file" onChange={(event) => setFile(event.target.files?.[0] ?? null)} className="rounded-xl border border-dashed border-border bg-card p-3 text-sm" />
           <span className="text-xs font-normal text-muted-foreground">Maximum 4 MB. The file stays private until a customer has paid.</span>
         </label>
         <div className="flex flex-wrap justify-end gap-3">

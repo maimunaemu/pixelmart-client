@@ -67,7 +67,6 @@ export function CheckoutPage() {
   const checkoutCustomer = {
     ...customer,
     name: customer.name || session?.user?.name || "",
-    phone: customer.phone || (typeof session?.user?.phone === "string" ? session.user.phone : ""),
   };
 
   async function submit(event: FormEvent<HTMLFormElement>) {
