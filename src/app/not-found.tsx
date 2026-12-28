@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
@@ -15,9 +15,9 @@ export default function NotFound() {
           The link may be old or the page may have moved. Let’s find your way
           back.
         </p>
-        <Button nativeButton={false} render={<Link href="/" />} className="mt-6">
+        <Link href="/" className={buttonVariants({ className: "mt-6" })}>
           Back to PixelMart
-        </Button>
+        </Link>
       </div>
     </main>
   );

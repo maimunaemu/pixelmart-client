@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 export default function ErrorPage({
   reset,
@@ -24,9 +24,9 @@ export default function ErrorPage({
         </p>
         <div className="mt-6 flex justify-center gap-3">
           <Button onClick={reset}>Try again</Button>
-          <Button nativeButton={false} render={<Link href="/" />} variant="outline">
+          <Link href="/" className={buttonVariants({ variant: "outline" })}>
             Go home
-          </Button>
+          </Link>
         </div>
       </div>
     </main>

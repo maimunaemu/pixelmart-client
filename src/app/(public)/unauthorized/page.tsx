@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 
 export default function UnauthorizedPage() {
   return (
@@ -16,10 +16,10 @@ export default function UnauthorizedPage() {
           blocked. If you think this is a mistake, contact the PixelMart team.
         </p>
         <div className="mt-6 flex justify-center gap-3">
-          <Button nativeButton={false} render={<Link href="/" />} variant="outline">
+          <Link href="/" className={buttonVariants({ variant: "outline" })}>
             Back home
-          </Button>
-          <Button nativeButton={false} render={<Link href="/profile" />}>View profile</Button>
+          </Link>
+          <Link href="/profile" className={buttonVariants()}>View profile</Link>
         </div>
       </div>
     </section>
