@@ -10,6 +10,7 @@ import { authClient } from "@/lib/auth-client";
 import { getRole, dashboardPath } from "@/lib/auth-utils";
 import { dashboardItems } from "@/lib/dashboard-navigation";
 import { useProfileAvatar } from "@/lib/use-profile-avatar";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 
 export function DashboardShell({ children }: { children: ReactNode }) {
   const { data: session } = authClient.useSession();
@@ -74,7 +75,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#f2f0eb]">
+    <div className="min-h-screen">
       <div className="flex min-h-screen">
         <aside className="hidden w-64 shrink-0 flex-col bg-foreground px-4 py-5 text-background md:flex">
           <Link href="/" className="flex items-center gap-2.5 px-2">
@@ -118,28 +119,31 @@ export function DashboardShell({ children }: { children: ReactNode }) {
                 </p>
               </div>
             </div>
-            <Link
-              href={`${dashboardPath(role)}/profile`}
-              className="flex items-center gap-3 rounded-full border border-border bg-card py-1 pl-1 pr-3 transition-colors hover:bg-muted"
-            >
-              {profileImage ? (
-                <Image
-                  src={profileImage}
-                  alt=""
-                  width={32}
-                  height={32}
-                  unoptimized
-                  className="size-8 rounded-full object-cover"
-                />
-              ) : (
-                <span className="grid size-8 place-items-center rounded-full bg-accent text-xs font-bold uppercase text-accent-foreground">
-                  {session.user.name.charAt(0)}
+            <div className="flex items-center gap-2">
+              <ThemeToggle />
+              <Link
+                href={`${dashboardPath(role)}/profile`}
+                className="flex items-center gap-3 rounded-full border border-border bg-card py-1 pl-1 pr-3 transition-colors hover:bg-muted"
+              >
+                {profileImage ? (
+                  <Image
+                    src={profileImage}
+                    alt=""
+                    width={32}
+                    height={32}
+                    unoptimized
+                    className="size-8 rounded-full object-cover"
+                  />
+                ) : (
+                  <span className="grid size-8 place-items-center rounded-full bg-accent text-xs font-bold uppercase text-accent-foreground">
+                    {session.user.name.charAt(0)}
+                  </span>
+                )}
+                <span className="hidden max-w-36 truncate text-xs font-semibold sm:block">
+                  {session.user.name}
                 </span>
-              )}
-              <span className="hidden max-w-36 truncate text-xs font-semibold sm:block">
-                {session.user.name}
-              </span>
-            </Link>
+              </Link>
+            </div>
           </header>
 
           {mobileOpen && (

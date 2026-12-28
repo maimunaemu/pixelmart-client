@@ -19,6 +19,7 @@ import { authClient } from "@/lib/auth-client";
 import { cartUpdateEvent, readCart } from "@/lib/cart";
 import { dashboardPath, getRole } from "@/lib/auth-utils";
 import { useProfileAvatar } from "@/lib/use-profile-avatar";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 
 const links = [
   { href: "/", label: "Home" },
@@ -196,6 +197,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
+          <ThemeToggle />
           <Link href="/cart" className="inline-flex h-10 items-center gap-2 rounded-full px-3 text-sm font-semibold transition-colors hover:bg-muted">
             <ShoppingBasket className="size-4" />
             Cart
@@ -237,7 +239,10 @@ export function SiteHeader() {
               <ShoppingBasket className="size-4" /> Cart
               {cartCount > 0 && <span className="ml-auto rounded-full bg-primary px-2 py-0.5 text-[10px] text-primary-foreground">{cartCount}</span>}
             </Link>
-            <div className="mt-2 border-t border-border pt-3">{renderAuthActions(true)}</div>
+            <div className="mt-2 flex items-center justify-between gap-3 border-t border-border pt-3">
+              <ThemeToggle />
+              {renderAuthActions(true)}
+            </div>
           </nav>
         </div>
       )}
