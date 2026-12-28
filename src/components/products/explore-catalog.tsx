@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { ProductCard } from "@/components/products/product-card";
+import { RecommendationFinder } from "@/components/recommendations/recommendation-finder";
 import { Button } from "@/components/ui/button";
 import { apiJson } from "@/lib/api";
 import { readCategories, readProductList, type Category, type Product } from "@/lib/marketplace";
@@ -171,6 +172,8 @@ export function ExploreCatalog() {
           <Button type="button" variant="outline" className="h-10 rounded-xl" onClick={() => navigate({}, 1)}>Clear</Button>
         </div>
       </form>
+
+      <RecommendationFinder />
 
       {categoryError && <p role="status" className="mt-3 text-sm text-destructive">{categoryError}</p>}
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
