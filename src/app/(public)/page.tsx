@@ -4,8 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, Check, Layers3, Palette, Search, Sparkles } from "lucide-react";
+import { AssetStream } from "@/components/home/asset-stream";
 import { ProductCard } from "@/components/products/product-card";
-import { apiJson, money } from "@/lib/api";
+import { apiJson } from "@/lib/api";
 import {
   readCategories,
   readCreatorList,
@@ -111,13 +112,12 @@ export default function HomePage() {
     return () => controller.abort();
   }, []);
 
-  const heroProduct = featured[0];
   return (
     <div>
       <section className="relative isolate overflow-hidden border-b border-border bg-gradient-to-br from-primary/8 via-background to-accent/40">
         <div aria-hidden className="hero-orbit"><span className="hero-orbit__marker" /></div>
-        <div className="page-shell relative z-10 grid min-h-[38rem] items-center gap-12 py-16 lg:grid-cols-[1fr_0.88fr] lg:py-20">
-          <div>
+        <div className="page-shell relative z-10 py-14 sm:py-16 lg:py-20">
+          <div className="max-w-3xl">
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.13em] text-muted-foreground">
               <span className="size-2 rounded-full bg-primary" /> A marketplace made by makers
             </p>
@@ -144,41 +144,8 @@ export default function HomePage() {
               <span>Source code</span>
             </div>
           </div>
-
-          <div className="relative mx-auto w-full max-w-[34rem]">
-            <div className="relative aspect-[1.04/1] overflow-hidden rounded-[2rem] border border-primary/20 bg-card/85 p-5 shadow-[0_35px_80px_-60px_rgba(168,30,97,0.28)] backdrop-blur-md sm:p-7">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Featured from the catalogue</p>
-                  <p className="mt-1 text-sm font-semibold">Useful things, made well</p>
-                </div>
-                <span className="grid size-10 place-items-center rounded-full bg-card"><ArrowUpRight className="size-4" /></span>
-              </div>
-              {heroProduct ? (
-                <Link href={`/products/${encodeURIComponent(heroProduct._id)}`} className="absolute inset-x-5 bottom-5 top-24 overflow-hidden rounded-[1.4rem] bg-strong-surface sm:inset-x-7 sm:bottom-7 sm:top-28">
-                  <Image src={heroProduct.thumbnail} alt={heroProduct.name} fill unoptimized sizes="(max-width: 1024px) 90vw, 35vw" className="object-cover opacity-75" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7">
-                    <p className="text-xs font-semibold uppercase tracking-[0.15em] text-white/75">{heroProduct.categoryName} · {heroProduct.fileType}</p>
-                    <h2 className="mt-2 max-w-md text-2xl font-semibold leading-tight sm:text-3xl">{heroProduct.name}</h2>
-                    <p className="mt-3 line-clamp-2 text-sm text-white/75">{heroProduct.shortDescription}</p>
-                    <p className="mt-4 text-sm font-semibold">{money(heroProduct.discountPrice ?? heroProduct.price)}</p>
-                  </div>
-                </Link>
-              ) : (
-                <div className="absolute inset-x-5 bottom-5 top-24 grid place-items-center rounded-[1.4rem] border border-dashed border-border bg-card text-center sm:inset-x-7 sm:bottom-7 sm:top-28">
-                  <p className="max-w-xs px-5 text-sm text-muted-foreground">
-                    {loading ? "Loading the featured catalogue…" : errors.featured ?? "Featured products will appear here."}
-                  </p>
-                </div>
-              )}
-            </div>
-            <div className="absolute -bottom-5 -left-3 hidden items-center gap-3 rounded-2xl border border-border bg-card p-3 shadow-sm sm:flex">
-              <span className="grid size-9 place-items-center rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"><Check className="size-4" /></span>
-              <div><p className="text-xs font-semibold">A good find</p><p className="text-[11px] text-muted-foreground">Ready when you are</p></div>
-            </div>
-          </div>
         </div>
+        <AssetStream categories={categories} products={[...featured, ...trending, ...recent]} />
       </section>
 
       <section className="page-shell py-16 sm:py-20">
