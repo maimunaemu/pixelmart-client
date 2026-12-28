@@ -37,6 +37,27 @@ export function SiteHeader() {
   const profileImage = useProfileAvatar(session?.user);
 
   useEffect(() => {
+    if (!accountOpen) return;
+
+    function dismissAccountMenu(event: PointerEvent) {
+      if (event.target instanceof Element && !event.target.closest("[data-account-menu]")) {
+        setAccountOpen(false);
+      }
+    }
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setAccountOpen(false);
+    }
+
+    window.addEventListener("pointerdown", dismissAccountMenu);
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      window.removeEventListener("pointerdown", dismissAccountMenu);
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [accountOpen]);
+
+  useEffect(() => {
     function updateCartCount() {
       try {
         setCartCount(readCart().reduce((count, item) => count + item.quantity, 0));
@@ -61,6 +82,7 @@ export function SiteHeader() {
     }
 
     toast.success("You’re signed out.");
+    setAccountOpen(false);
     setMenuOpen(false);
     router.push("/");
   }
@@ -74,11 +96,13 @@ export function SiteHeader() {
       const role = getRole(session.user);
       return (
         <div className={mobile ? "grid gap-2" : "flex items-center gap-1 lg:gap-2"}>
-          <div className="relative">
+          <div className="relative" data-account-menu>
             <button
               type="button"
               aria-label="Open account menu"
               aria-expanded={accountOpen}
+              aria-haspopup="menu"
+              aria-controls="account-menu"
               onClick={() => setAccountOpen((open) => !open)}
               className="flex h-10 items-center gap-2 rounded-full border border-border bg-card px-1.5 pr-3 text-xs font-semibold transition-colors hover:bg-muted"
             >
@@ -99,19 +123,10 @@ export function SiteHeader() {
               <span className="max-w-24 truncate">{session.user.name}</span>
             </button>
             {accountOpen && (
-              <div className="absolute right-0 top-12 z-50 grid min-w-48 gap-1 rounded-xl border border-border bg-background p-2 shadow-lg">
-                <Link
-                  href={`${dashboardPath(role)}/profile`}
-                  onClick={() => {
-                    setAccountOpen(false);
-                    setMenuOpen(false);
-                  }}
-                  className="flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium hover:bg-muted"
-                >
-                  <UserRound className="size-4" /> Profile settings
-                </Link>
+              <div id="account-menu" role="menu" className="absolute right-0 top-12 z-50 grid min-w-48 gap-1 rounded-xl border border-border bg-popover p-2 text-popover-foreground shadow-lg">
                 <Link
                   href={dashboardPath(role)}
+                  role="menuitem"
                   onClick={() => {
                     setAccountOpen(false);
                     setMenuOpen(false);
@@ -120,25 +135,28 @@ export function SiteHeader() {
                 >
                   <LayoutDashboard className="size-4" /> Dashboard
                 </Link>
+                <Link
+                  href={`${dashboardPath(role)}/profile`}
+                  role="menuitem"
+                  onClick={() => {
+                    setAccountOpen(false);
+                    setMenuOpen(false);
+                  }}
+                  className="flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium hover:bg-muted"
+                >
+                  <UserRound className="size-4" /> Profile
+                </Link>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={signOut}
+                  className="flex h-10 items-center gap-2 rounded-lg px-3 text-left text-sm font-medium hover:bg-muted"
+                >
+                  <LogOut className="size-4" /> Sign out
+                </button>
               </div>
             )}
           </div>
-          <Link
-            href={dashboardPath(role)}
-            onClick={() => setMenuOpen(false)}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-border px-3 text-xs font-semibold transition-colors hover:bg-muted lg:px-4 lg:text-sm"
-          >
-            <LayoutDashboard className="size-4" />
-            Dashboard
-          </Link>
-          <button
-            type="button"
-            onClick={signOut}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-full px-3 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:px-4 lg:text-sm"
-          >
-            <LogOut className="size-4" />
-            Sign out
-          </button>
         </div>
       );
     }
