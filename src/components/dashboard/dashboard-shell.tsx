@@ -75,8 +75,8 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen">
-      <div className="flex min-h-screen">
+    <div className="flex flex-1 flex-col">
+      <div className="flex flex-1">
         <aside className="hidden w-64 shrink-0 flex-col bg-strong-surface px-4 py-5 text-strong-surface-foreground md:flex">
           <Link href="/" className="flex items-center gap-2.5 px-2">
             <span className="grid size-9 place-items-center rounded-xl bg-primary text-sm font-black text-primary-foreground">

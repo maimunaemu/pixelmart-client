@@ -8,19 +8,24 @@ import { apiJson, readRecord } from "@/lib/api";
 import { parseProduct, type Product } from "@/lib/marketplace";
 
 type Recommendation = { product: Product; reason: string };
+type RecommendationResponse = { recommendations: Recommendation[]; notice: string | null };
 
-function readRecommendations(value: unknown): Recommendation[] {
+function readRecommendations(value: unknown): RecommendationResponse {
   const root = readRecord(value);
   if (!Array.isArray(root.recommendations) || root.recommendations.length > 6) {
     throw new Error("The recommendation response was invalid.");
   }
-  return root.recommendations.map((item) => {
+  const recommendations = root.recommendations.map((item) => {
     const entry = readRecord(item, "Recommendation");
     if (typeof entry.reason !== "string") {
       throw new Error("A recommendation reason was missing.");
     }
     return { product: parseProduct(entry.product), reason: entry.reason };
   });
+  return {
+    recommendations,
+    notice: typeof root.notice === "string" ? root.notice : null,
+  };
 }
 
 export function RecommendationFinder() {
@@ -28,6 +33,7 @@ export function RecommendationFinder() {
   const [recommendations, setRecommendations] = useState<Recommendation[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -43,15 +49,19 @@ export function RecommendationFinder() {
     }
     setLoading(true);
     setError(null);
+    setNotice(null);
     setSubmitted(true);
     try {
       const payload = await apiJson("/recommendations", {
         method: "POST",
         body: JSON.stringify({ query: request }),
       });
-      setRecommendations(readRecommendations(payload));
+      const result = readRecommendations(payload);
+      setRecommendations(result.recommendations);
+      setNotice(result.notice);
     } catch (cause) {
       setRecommendations([]);
+      setNotice(null);
       setError(cause instanceof Error ? cause.message : "Recommendations could not be generated.");
     } finally {
       setLoading(false);
@@ -83,7 +93,8 @@ export function RecommendationFinder() {
         </Button>
       </form>
       {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
-      {submitted && !loading && !error && recommendations.length === 0 && (
+      {notice && <p role="status" className="mt-3 rounded-xl border border-accent-foreground/15 bg-accent/40 px-4 py-3 text-sm text-foreground">{notice}</p>}
+      {submitted && !loading && !error && !notice && recommendations.length === 0 && (
         <p className="mt-4 text-sm text-muted-foreground">No approved products matched this request. Try a different description.</p>
       )}
       {recommendations.length > 0 && (

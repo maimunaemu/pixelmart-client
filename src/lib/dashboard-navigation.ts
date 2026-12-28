@@ -44,6 +44,7 @@ const navigation: Record<Role, DashboardNavItem[]> = {
     { label: "Orders", section: "orders", icon: ShoppingBag },
     { label: "Payments", section: "payments", icon: CreditCard },
     { label: "Reviews", section: "reviews", icon: Star },
+    { label: "Profile", section: "profile", icon: UserRound },
   ],
 };
 

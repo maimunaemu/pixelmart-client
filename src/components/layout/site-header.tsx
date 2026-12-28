@@ -24,6 +24,8 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
 const links = [
   { href: "/", label: "Home" },
   { href: "/explore", label: "Explore products" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
   { href: "/become-a-seller", label: "Become a seller" },
 ];
 
@@ -192,7 +194,7 @@ export function SiteHeader() {
           <span className="text-lg font-bold tracking-tight">PixelMart</span>
         </Link>
 
-        <nav className="hidden items-center gap-0.5 md:flex lg:gap-1" aria-label="Main navigation">
+        <nav className="hidden items-center gap-0.5 lg:flex lg:gap-1" aria-label="Main navigation">
           {links.map((link) => {
             const active =
               link.href === "/"
@@ -214,7 +216,7 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           <ThemeToggle />
           <Link href="/cart" className="inline-flex h-10 items-center gap-2 rounded-full px-3 text-sm font-semibold transition-colors hover:bg-muted">
             <ShoppingBasket className="size-4" />
@@ -229,14 +231,14 @@ export function SiteHeader() {
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
-          className="grid size-10 place-items-center rounded-full border border-border md:hidden"
+          className="grid size-10 place-items-center rounded-full border border-border lg:hidden"
         >
           {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
       </div>
 
       {menuOpen && (
-        <div className="border-t border-border bg-background px-4 pb-5 pt-3 md:hidden">
+        <div className="border-t border-border bg-background px-4 pb-5 pt-3 lg:hidden">
           <nav className="mx-auto grid max-w-6xl gap-1" aria-label="Mobile navigation">
             {links.map((link) => (
               <Link
