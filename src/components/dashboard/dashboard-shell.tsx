@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
+import Image from "next/image";
 import { LogOut, Menu, X } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
@@ -117,12 +118,23 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               </div>
             </div>
             <Link
-              href="/profile"
+              href={`${dashboardPath(role)}/profile`}
               className="flex items-center gap-3 rounded-full border border-border bg-card py-1 pl-1 pr-3 transition-colors hover:bg-muted"
             >
-              <span className="grid size-8 place-items-center rounded-full bg-accent text-xs font-bold uppercase text-accent-foreground">
-                {session.user.name.charAt(0)}
-              </span>
+              {session.user.image ? (
+                <Image
+                  src={session.user.image}
+                  alt=""
+                  width={32}
+                  height={32}
+                  unoptimized
+                  className="size-8 rounded-full object-cover"
+                />
+              ) : (
+                <span className="grid size-8 place-items-center rounded-full bg-accent text-xs font-bold uppercase text-accent-foreground">
+                  {session.user.name.charAt(0)}
+                </span>
+              )}
               <span className="hidden max-w-36 truncate text-xs font-semibold sm:block">
                 {session.user.name}
               </span>

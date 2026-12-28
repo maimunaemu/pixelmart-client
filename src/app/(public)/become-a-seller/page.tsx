@@ -1,6 +1,6 @@
-import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { InfoPage } from "@/components/layout/info-page";
+import { SellerApplicationForm } from "@/components/seller-applications/seller-application-form";
 
 const benefits = [
   "Share digital products with a community that values good work.",
@@ -25,13 +25,7 @@ export default function BecomeASellerPage() {
             </li>
           ))}
         </ul>
-        <Link
-          href="/login?redirectTo=%2Fbecome-a-seller"
-          className="mt-7 inline-flex h-11 items-center gap-2 rounded-xl bg-foreground px-5 text-sm font-semibold text-background transition-colors hover:bg-foreground/90"
-        >
-          Sign in to get started
-          <ArrowUpRight className="size-4" />
-        </Link>
+        <SellerApplicationForm />
       </div>
     </InfoPage>
   );

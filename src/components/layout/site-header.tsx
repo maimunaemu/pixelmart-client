@@ -3,7 +3,16 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { ArrowUpRight, LayoutDashboard, LogOut, Menu, Store, X } from "lucide-react";
+import Image from "next/image";
+import {
+  ArrowUpRight,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Store,
+  UserRound,
+  X,
+} from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { dashboardPath, getRole } from "@/lib/auth-utils";
@@ -17,6 +26,7 @@ const links = [
 export function SiteHeader() {
   const { data: session, isPending } = authClient.useSession();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
 
@@ -41,6 +51,55 @@ export function SiteHeader() {
       const role = getRole(session.user);
       return (
         <div className={mobile ? "grid gap-2" : "flex items-center gap-1 lg:gap-2"}>
+          <div className="relative">
+            <button
+              type="button"
+              aria-label="Open account menu"
+              aria-expanded={accountOpen}
+              onClick={() => setAccountOpen((open) => !open)}
+              className="flex h-10 items-center gap-2 rounded-full border border-border bg-card px-1.5 pr-3 text-xs font-semibold transition-colors hover:bg-muted"
+            >
+              {session.user.image ? (
+                <Image
+                  src={session.user.image}
+                  alt=""
+                  width={32}
+                  height={32}
+                  unoptimized
+                  className="size-8 rounded-full object-cover"
+                />
+              ) : (
+                <span className="grid size-8 place-items-center rounded-full bg-accent text-xs font-bold uppercase text-accent-foreground">
+                  {session.user.name.charAt(0)}
+                </span>
+              )}
+              <span className="max-w-24 truncate">{session.user.name}</span>
+            </button>
+            {accountOpen && (
+              <div className="absolute right-0 top-12 z-50 grid min-w-48 gap-1 rounded-xl border border-border bg-background p-2 shadow-lg">
+                <Link
+                  href={`${dashboardPath(role)}/profile`}
+                  onClick={() => {
+                    setAccountOpen(false);
+                    setMenuOpen(false);
+                  }}
+                  className="flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium hover:bg-muted"
+                >
+                  <UserRound className="size-4" /> Profile settings
+                </Link>
+                <Link
+                  href={dashboardPath(role)}
+                  onClick={() => {
+                    setAccountOpen(false);
+                    setMenuOpen(false);
+                  }}
+                  className="flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium hover:bg-muted"
+                >
+                  <LayoutDashboard className="size-4" /> Dashboard
+                </Link>
+              </div>
+            )}
+          </div>
           <Link
             href={dashboardPath(role)}
             onClick={() => setMenuOpen(false)}
