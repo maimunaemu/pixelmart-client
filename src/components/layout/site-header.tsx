@@ -23,10 +23,10 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/explore", label: "Explore products" },
+  { href: "/explore", label: "Explore Products" },
+  { href: "/become-a-seller", label: "Become a Seller" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
-  { href: "/become-a-seller", label: "Become a seller" },
 ];
 
 export function SiteHeader() {
@@ -122,7 +122,7 @@ export function SiteHeader() {
                   {session.user.name.charAt(0)}
                 </span>
               )}
-              <span className="max-w-24 truncate">{session.user.name}</span>
+              <span className="hidden max-w-24 truncate lg:inline">{session.user.name}</span>
             </button>
             {accountOpen && (
               <div id="account-menu" role="menu" className="absolute right-0 top-12 z-50 grid min-w-48 gap-1 rounded-xl border border-border bg-popover p-2 text-popover-foreground shadow-lg">
@@ -186,7 +186,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/80 bg-background/95 backdrop-blur">
-      <div className="page-shell flex h-[4.5rem] items-center justify-between gap-3 lg:gap-6">
+      <div className="page-shell flex h-[4.5rem] items-center justify-between gap-2 md:gap-3 lg:gap-6">
         <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="PixelMart home">
           <span className="grid size-9 place-items-center rounded-xl bg-strong-surface text-sm font-black text-strong-surface-foreground">
             P.
@@ -194,7 +194,7 @@ export function SiteHeader() {
           <span className="text-lg font-bold tracking-tight">PixelMart</span>
         </Link>
 
-        <nav className="hidden items-center gap-0.5 lg:flex lg:gap-1" aria-label="Main navigation">
+        <nav className="hidden items-center gap-0 md:flex lg:gap-1" aria-label="Main navigation">
           {links.map((link) => {
             const active =
               link.href === "/"
@@ -204,7 +204,7 @@ export function SiteHeader() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-full px-2 py-2 text-xs font-medium transition-colors lg:px-4 lg:text-sm ${
+                className={`shrink-0 whitespace-nowrap rounded-full px-1 py-2 text-xs font-medium transition-colors md:px-1.5 lg:px-4 lg:text-sm ${
                   active
                     ? "bg-accent text-accent-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -216,11 +216,11 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-1 md:flex lg:gap-2">
           <ThemeToggle />
-          <Link href="/cart" className="inline-flex h-10 items-center gap-2 rounded-full px-3 text-sm font-semibold transition-colors hover:bg-muted">
+          <Link href="/cart" aria-label="Cart" className="inline-flex h-10 items-center gap-2 rounded-full px-2 text-sm font-semibold transition-colors hover:bg-muted lg:px-3">
             <ShoppingBasket className="size-4" />
-            Cart
+            <span className="hidden lg:inline">Cart</span>
             {cartCount > 0 && <span className="grid min-w-5 place-items-center rounded-full bg-primary px-1.5 py-0.5 text-[10px] text-primary-foreground">{cartCount}</span>}
           </Link>
           {renderAuthActions()}
@@ -231,14 +231,14 @@ export function SiteHeader() {
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
-          className="grid size-10 place-items-center rounded-full border border-border lg:hidden"
+          className="grid size-10 place-items-center rounded-full border border-border md:hidden"
         >
           {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
       </div>
 
       {menuOpen && (
-        <div className="border-t border-border bg-background px-4 pb-5 pt-3 lg:hidden">
+        <div className="border-t border-border bg-background px-4 pb-5 pt-3 md:hidden">
           <nav className="mx-auto grid max-w-6xl gap-1" aria-label="Mobile navigation">
             {links.map((link) => (
               <Link

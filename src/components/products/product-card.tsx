@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Star } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import { money } from "@/lib/api";
 import type { Product } from "@/lib/marketplace";
 
@@ -8,7 +9,7 @@ export function ProductCard({ product }: { product: Product }) {
   const finalPrice = product.discountPrice ?? product.price;
   return (
     <article className="group motion-card flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card">
-      <Link href={`/products/${encodeURIComponent(product._id)}`} className="flex h-full flex-col">
+      <div className="flex flex-1 flex-col">
         <div className="relative aspect-[4/3] overflow-hidden bg-muted">
           <Image
             src={product.thumbnail}
@@ -40,8 +41,14 @@ export function ProductCard({ product }: { product: Product }) {
             </span>
             <span className="truncate">{product.creator?.name ?? "Independent creator"}</span>
           </div>
+          <Link
+            href={`/products/${encodeURIComponent(product._id)}`}
+            className={buttonVariants({ className: "mt-4 w-full" })}
+          >
+            View Details
+          </Link>
         </div>
-      </Link>
+      </div>
     </article>
   );
 }
