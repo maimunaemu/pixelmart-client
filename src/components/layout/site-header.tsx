@@ -18,6 +18,7 @@ import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { cartUpdateEvent, readCart } from "@/lib/cart";
 import { dashboardPath, getRole } from "@/lib/auth-utils";
+import { useProfileAvatar } from "@/lib/use-profile-avatar";
 
 const links = [
   { href: "/", label: "Home" },
@@ -32,6 +33,7 @@ export function SiteHeader() {
   const [cartCount, setCartCount] = useState(0);
   const pathname = usePathname();
   const router = useRouter();
+  const profileImage = useProfileAvatar(session?.user);
 
   useEffect(() => {
     function updateCartCount() {
@@ -79,9 +81,9 @@ export function SiteHeader() {
               onClick={() => setAccountOpen((open) => !open)}
               className="flex h-10 items-center gap-2 rounded-full border border-border bg-card px-1.5 pr-3 text-xs font-semibold transition-colors hover:bg-muted"
             >
-              {session.user.image ? (
+              {profileImage ? (
                 <Image
-                  src={session.user.image}
+                  src={profileImage}
                   alt=""
                   width={32}
                   height={32}

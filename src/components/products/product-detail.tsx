@@ -46,25 +46,28 @@ export function ProductDetail({ productId }: { productId: string }) {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [reviewPagination, setReviewPagination] = useState<Pagination | null>(null);
   const [reviewPage, setReviewPage] = useState(1);
-  const [reviewsLoading, setReviewsLoading] = useState(true);
-  const [reviewsError, setReviewsError] = useState<string | null>(null);
+  const [loadedReviewRequest, setLoadedReviewRequest] = useState("");
+  const [reviewRequestError, setReviewRequestError] = useState<{ key: string; message: string } | null>(null);
   const [ownReview, setOwnReview] = useState<OwnReview | null>(null);
   const [selectedImage, setSelectedImage] = useState("");
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [loadedProductRequest, setLoadedProductRequest] = useState("");
+  const [productRequestError, setProductRequestError] = useState<{ key: string; message: string } | null>(null);
   const [savingReview, setSavingReview] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
-
-  useEffect(() => {
-    setReviewPage(1);
-  }, [productId]);
+  const productRequestKey = `${productId}:${reloadKey}`;
+  const reviewRequestKey = `${productId}:${reviewPage}:${reloadKey}`;
+  const loading = loadedProductRequest !== productRequestKey;
+  const error = productRequestError?.key === productRequestKey ? productRequestError.message : null;
+  const reviewsLoading =
+    loadedReviewRequest !== reviewRequestKey &&
+    reviewRequestError?.key !== reviewRequestKey;
+  const reviewsError =
+    reviewRequestError?.key === reviewRequestKey ? reviewRequestError.message : null;
 
   useEffect(() => {
     const controller = new AbortController();
-    setLoading(true);
-    setError(null);
     void apiJson(`/products/${encodeURIComponent(productId)}`, {
       cache: "no-store",
       signal: controller.signal,
@@ -74,20 +77,23 @@ export function ProductDetail({ productId }: { productId: string }) {
         setProduct(result.product);
         setCreator(result.creator);
         setSelectedImage(result.product.thumbnail);
+        setProductRequestError(null);
+        setLoadedProductRequest(productRequestKey);
       })
       .catch((cause: unknown) => {
-        if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : "Product details could not be loaded.");
+        if (!controller.signal.aborted) {
+          setProductRequestError({
+            key: productRequestKey,
+            message: cause instanceof Error ? cause.message : "Product details could not be loaded.",
+          });
+          setLoadedProductRequest(productRequestKey);
+        }
       })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
     return () => controller.abort();
-  }, [productId, reloadKey]);
+  }, [productId, productRequestKey]);
 
   useEffect(() => {
     const controller = new AbortController();
-    setReviewsLoading(true);
-    setReviewsError(null);
     void apiJson(`/reviews/product/${encodeURIComponent(productId)}?page=${reviewPage}&limit=10`, {
       cache: "no-store",
       signal: controller.signal,
@@ -95,23 +101,23 @@ export function ProductDetail({ productId }: { productId: string }) {
       .then((value) => {
         setReviews(readProductReviews(value));
         setReviewPagination(readPagination(value));
+        setReviewRequestError(null);
+        setLoadedReviewRequest(reviewRequestKey);
       })
       .catch((cause: unknown) => {
         if (!controller.signal.aborted) {
-          setReviewsError(cause instanceof Error ? cause.message : "Product reviews could not be loaded.");
+          setReviewRequestError({
+            key: reviewRequestKey,
+            message: cause instanceof Error ? cause.message : "Product reviews could not be loaded.",
+          });
+          setLoadedReviewRequest(reviewRequestKey);
         }
       })
-      .finally(() => {
-        if (!controller.signal.aborted) setReviewsLoading(false);
-      });
     return () => controller.abort();
-  }, [productId, reviewPage, reloadKey]);
+  }, [productId, reviewPage, reviewRequestKey]);
 
   useEffect(() => {
-    if (sessionPending || !session?.user || getRole(session.user) !== "buyer") {
-      setOwnReview(null);
-      return;
-    }
+    if (sessionPending || !session?.user || getRole(session.user) !== "buyer") return;
     const controller = new AbortController();
     void apiJson("/dashboard/buyer/reviews?page=1&limit=100", {
       cache: "no-store",

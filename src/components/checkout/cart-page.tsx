@@ -7,7 +7,6 @@ import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { apiJson, money, readRecord } from "@/lib/api";
 import { cartUpdateEvent, readCart, saveCart, type CartItem } from "@/lib/cart";
 import { parseProduct, type Product } from "@/lib/marketplace";
-import { Button } from "@/components/ui/button";
 
 type CartLine = { item: CartItem; product: Product | null; error?: string };
 

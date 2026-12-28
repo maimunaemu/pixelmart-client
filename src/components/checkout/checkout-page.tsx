@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
 import { ArrowLeft, LockKeyhole } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
@@ -17,7 +16,6 @@ type CheckoutLine = { item: CartItem; product: Product };
 
 export function CheckoutPage() {
   const { data: session, isPending } = authClient.useSession();
-  const router = useRouter();
   const [lines, setLines] = useState<CheckoutLine[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -25,10 +23,7 @@ export function CheckoutPage() {
 
   useEffect(() => {
     if (isPending) return;
-    if (!session?.user || getRole(session.user) !== "buyer") {
-      setLoading(false);
-      return;
-    }
+    if (!session?.user || getRole(session.user) !== "buyer") return;
     const controller = new AbortController();
     async function load() {
       setLoading(true);
@@ -75,7 +70,7 @@ export function CheckoutPage() {
     }
   }
 
-  if (isPending || loading) {
+  if (isPending || (session?.user && getRole(session.user) === "buyer" && loading)) {
     return <main className="page-shell grid min-h-[60vh] place-items-center text-sm text-muted-foreground">Preparing secure checkout…</main>;
   }
 

@@ -15,13 +15,14 @@ export function SellerStorefront({ sellerId }: { sellerId: string }) {
   const [products, setProducts] = useState<Product[]>([]);
   const [pagination, setPagination] = useState<Pagination | null>(null);
   const [page, setPage] = useState(1);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [completedRequest, setCompletedRequest] = useState("");
+  const [requestError, setRequestError] = useState<{ key: string; message: string } | null>(null);
+  const requestKey = `${sellerId}:${page}`;
+  const loading = completedRequest !== requestKey;
+  const error = requestError?.key === requestKey ? requestError.message : null;
 
   useEffect(() => {
     const controller = new AbortController();
-    setLoading(true);
-    setError(null);
     void apiJson(`/sellers/${encodeURIComponent(sellerId)}?page=${page}&limit=12`, {
       cache: "no-store",
       signal: controller.signal,
@@ -39,15 +40,20 @@ export function SellerStorefront({ sellerId }: { sellerId: string }) {
         });
         setProducts(result.products);
         setPagination(result.pagination);
+        setRequestError(null);
+        setCompletedRequest(requestKey);
       })
       .catch((cause: unknown) => {
-        if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : "The creator storefront could not be loaded.");
+        if (!controller.signal.aborted) {
+          setRequestError({
+            key: requestKey,
+            message: cause instanceof Error ? cause.message : "The creator storefront could not be loaded.",
+          });
+          setCompletedRequest(requestKey);
+        }
       })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
     return () => controller.abort();
-  }, [page, sellerId]);
+  }, [page, requestKey, sellerId]);
 
   return (
     <main className="page-shell py-12 sm:py-16">

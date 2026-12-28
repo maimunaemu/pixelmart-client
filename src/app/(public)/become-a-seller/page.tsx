@@ -13,7 +13,7 @@ export default function BecomeASellerPage() {
     <InfoPage
       eyebrow="For creators"
       title="Make a living from the work you love."
-      description="PixelMart is being built to help independent creators share useful digital products with people who need them."
+      description="Share useful digital products with people who need them, and manage your creator storefront from one place."
     >
       <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
         <h2 className="text-lg font-semibold text-foreground">A creator-first marketplace</h2>

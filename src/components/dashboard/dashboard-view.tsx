@@ -53,6 +53,7 @@ function getRequestPath(
   page: number,
   filter: string,
   search: string,
+  accountStatus: string,
 ) {
   if (!section) return `/dashboard/${role}`;
   if (role === "seller" && section === "earnings") return "/dashboard/seller/earnings";
@@ -62,6 +63,7 @@ function getRequestPath(
   if (role === "seller" && section === "reviews" && filter) params.rating = filter;
   else if (role === "admin" && section === "users") {
     if (filter) params.role = filter;
+    if (accountStatus) params.status = accountStatus;
     if (search) params.search = search;
   } else if (role === "admin" && section === "payments") {
     if (filter) params.status = filter;
@@ -317,10 +319,11 @@ export function DashboardView({
   const { data: session, isPending } = authClient.useSession();
   const router = useRouter();
   const [payload, setPayload] = useState<unknown>(null);
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [completedRequest, setCompletedRequest] = useState("");
   const [page, setPage] = useState(1);
   const [filter, setFilter] = useState("");
+  const [accountStatus, setAccountStatus] = useState("");
   const [search, setSearch] = useState("");
   const [appliedSearch, setAppliedSearch] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
@@ -336,30 +339,31 @@ export function DashboardView({
   }, [isPending, role, router, session]);
 
   const endpoint = useMemo(
-    () => getRequestPath(role, section, page, filter, appliedSearch),
-    [appliedSearch, filter, page, role, section],
+    () => getRequestPath(role, section, page, filter, appliedSearch, accountStatus),
+    [accountStatus, appliedSearch, filter, page, role, section],
   );
+  const requestKey = `${endpoint}:${reloadKey}`;
+  const loading = completedRequest !== requestKey;
 
   useEffect(() => {
     if (isPending || !session?.user || getRole(session.user) !== role || section === "profile" || section === "products/add") {
-      setLoading(false);
       return;
     }
     const controller = new AbortController();
-    setLoading(true);
-    setError(null);
     void apiJson(endpoint, { cache: "no-store", signal: controller.signal })
-      .then(setPayload)
+      .then((value) => {
+        setPayload(value);
+        setError(null);
+        setCompletedRequest(requestKey);
+      })
       .catch((cause: unknown) => {
         if (!controller.signal.aborted) {
           setError(cause instanceof Error ? cause.message : "Dashboard data could not be loaded.");
+          setCompletedRequest(requestKey);
         }
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
       });
     return () => controller.abort();
-  }, [endpoint, isPending, reloadKey, role, section, session]);
+  }, [endpoint, isPending, requestKey, role, section, session]);
 
   const perform = useCallback(async (path: string, init?: RequestInit) => {
     try {
@@ -422,8 +426,9 @@ export function DashboardView({
           role={role}
           section={section}
           payload={payload}
-          page={page}
           filter={filter}
+          accountStatus={accountStatus}
+          setAccountStatus={setAccountStatus}
           search={search}
           setSearch={setSearch}
           setAppliedSearch={setAppliedSearch}
@@ -443,7 +448,6 @@ export function DashboardView({
             });
             setEditingReview(null);
           }}
-          refresh={() => setReloadKey((value) => value + 1)}
         />
       )}
     </section>
@@ -473,8 +477,9 @@ function DashboardSection({
   role,
   section,
   payload,
-  page,
   filter,
+  accountStatus,
+  setAccountStatus,
   search,
   setSearch,
   setAppliedSearch,
@@ -488,13 +493,13 @@ function DashboardSection({
   editComment,
   setEditComment,
   saveReview,
-  refresh,
 }: {
   role: Role;
   section: string;
   payload: unknown;
-  page: number;
   filter: string;
+  accountStatus: string;
+  setAccountStatus: (value: string) => void;
   search: string;
   setSearch: (value: string) => void;
   setAppliedSearch: (value: string) => void;
@@ -508,7 +513,6 @@ function DashboardSection({
   editComment: string;
   setEditComment: (value: string) => void;
   saveReview: (id: string) => Promise<void>;
-  refresh: () => void;
 }) {
   const rows = listRows(payload, role, section);
   const pagination = listPagination(payload);
@@ -700,6 +704,16 @@ function DashboardSection({
               <select value={filter} onChange={(event) => { setFilter(event.target.value); setPage(1); }} className="h-10 min-w-40 rounded-xl border border-input bg-background px-3">
                 <option value="">{role === "seller" && section === "reviews" ? "All ratings" : role === "admin" && section === "users" ? "All roles" : "All statuses"}</option>
                 {filterValues.map((value) => <option key={value} value={value}>{value}</option>)}
+              </select>
+            </label>
+          )}
+          {role === "admin" && section === "users" && (
+            <label className="text-sm">
+              <span className="sr-only">Filter user account status</span>
+              <select value={accountStatus} onChange={(event) => { setAccountStatus(event.target.value); setPage(1); }} className="h-10 min-w-40 rounded-xl border border-input bg-background px-3">
+                <option value="">All account statuses</option>
+                <option value="active">Active</option>
+                <option value="blocked">Blocked</option>
               </select>
             </label>
           )}

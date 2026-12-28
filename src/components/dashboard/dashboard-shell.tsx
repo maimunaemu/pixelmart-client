@@ -9,12 +9,14 @@ import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { getRole, dashboardPath } from "@/lib/auth-utils";
 import { dashboardItems } from "@/lib/dashboard-navigation";
+import { useProfileAvatar } from "@/lib/use-profile-avatar";
 
 export function DashboardShell({ children }: { children: ReactNode }) {
   const { data: session } = authClient.useSession();
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const profileImage = useProfileAvatar(session?.user);
 
   if (!session?.user) return null;
 
@@ -121,9 +123,9 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               href={`${dashboardPath(role)}/profile`}
               className="flex items-center gap-3 rounded-full border border-border bg-card py-1 pl-1 pr-3 transition-colors hover:bg-muted"
             >
-              {session.user.image ? (
+              {profileImage ? (
                 <Image
-                  src={session.user.image}
+                  src={profileImage}
                   alt=""
                   width={32}
                   height={32}

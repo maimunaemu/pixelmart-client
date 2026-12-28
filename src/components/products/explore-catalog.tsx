@@ -21,15 +21,18 @@ const sortOptions = [
 ];
 
 export function ExploreCatalog() {
+  const query = useSearchParams().toString();
+  return <ExploreCatalogResults key={query} query={query} />;
+}
+
+function ExploreCatalogResults({ query }: { query: string }) {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const query = searchParams.toString();
   const params = new URLSearchParams(query);
   const [products, setProducts] = useState<Product[]>([]);
   const [pagination, setPagination] = useState<Pagination | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(true);
   const [retry, setRetry] = useState(0);
+  const [loadedRequest, setLoadedRequest] = useState("");
   const [categoryLoading, setCategoryLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [categoryError, setCategoryError] = useState<string | null>(null);
@@ -41,6 +44,8 @@ export function ExploreCatalog() {
   const [fileType, setFileType] = useState(params.get("fileType") ?? "");
   const [sort, setSort] = useState(params.get("sort") ?? "recent");
   const page = Math.max(1, Number(params.get("page") ?? "1") || 1);
+  const requestKey = `${query}:${retry}`;
+  const loading = loadedRequest !== requestKey;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -57,18 +62,7 @@ export function ExploreCatalog() {
   }, []);
 
   useEffect(() => {
-    const nextParams = new URLSearchParams(query);
-    setSearch(nextParams.get("search") ?? "");
-    setCategory(nextParams.get("category") ?? "");
-    setMinPrice(nextParams.get("minPrice") ?? "");
-    setMaxPrice(nextParams.get("maxPrice") ?? "");
-    setMinRating(nextParams.get("minRating") ?? "");
-    setFileType(nextParams.get("fileType") ?? "");
-    setSort(nextParams.get("sort") ?? "recent");
-
     const controller = new AbortController();
-    setLoading(true);
-    setError(null);
     void apiJson(`/products${query ? `?${query}` : ""}`, {
       cache: "no-store",
       signal: controller.signal,
@@ -78,17 +72,17 @@ export function ExploreCatalog() {
         if (!result.pagination) throw new Error("The catalogue response did not include pagination.");
         setProducts(result.products);
         setPagination(result.pagination);
+        setError(null);
+        setLoadedRequest(requestKey);
       })
       .catch((cause: unknown) => {
         if (!controller.signal.aborted) {
           setError(cause instanceof Error ? cause.message : "Products could not be loaded.");
+          setLoadedRequest(requestKey);
         }
       })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
     return () => controller.abort();
-  }, [query, retry]);
+  }, [query, requestKey]);
 
   function navigate(values: Record<string, string>, nextPage = 1) {
     const next = new URLSearchParams();

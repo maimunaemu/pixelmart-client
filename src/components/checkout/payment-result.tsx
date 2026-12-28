@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { CheckCircle2, CircleAlert, LoaderCircle, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
@@ -21,33 +20,21 @@ export function PaymentResult({
   orderId?: string;
 }) {
   const { data: session, isPending } = authClient.useSession();
-  const router = useRouter();
   const [order, setOrder] = useState<Order | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(result === "success");
+  const [requestError, setRequestError] = useState<{ retry: number; message: string } | null>(null);
+  const [completedRetry, setCompletedRetry] = useState(-1);
   const [retry, setRetry] = useState(0);
 
   useEffect(() => {
-    if (result !== "success") return;
-    if (isPending) return;
-    if (!orderId) {
-      setError("The payment return did not include an order reference.");
-      setLoading(false);
-      return;
-    }
-    if (!session?.user) {
-      setLoading(false);
-      return;
-    }
-    if (getRole(session.user) !== "buyer") {
-      setError("Sign in with the buyer account used for this order to check payment status.");
-      setLoading(false);
-      return;
-    }
+    if (
+      result !== "success" ||
+      isPending ||
+      !session?.user ||
+      getRole(session.user) !== "buyer" ||
+      !orderId
+    ) return;
 
     const controller = new AbortController();
-    setLoading(true);
-    setError(null);
     void apiJson(`/orders/${encodeURIComponent(orderId)}`, {
       cache: "no-store",
       signal: controller.signal,
@@ -61,24 +48,46 @@ export function PaymentResult({
         const items = readRecords({ items: rawOrder.items }, "items", "Order");
         const loadedOrder = { status: rawOrder.status, amount: rawOrder.amount, items };
         setOrder(loadedOrder);
+        setCompletedRetry(retry);
         if (loadedOrder.status === "paid") {
           try {
             clearCart();
           } catch (cause) {
-            setError(cause instanceof Error ? cause.message : "The cart could not be cleared.");
+            setRequestError({
+              retry,
+              message: cause instanceof Error ? cause.message : "The cart could not be cleared.",
+            });
           }
         }
       })
       .catch((cause: unknown) => {
         if (!controller.signal.aborted) {
-          setError(cause instanceof Error ? cause.message : "Payment status could not be checked.");
+          setRequestError({
+            retry,
+            message: cause instanceof Error ? cause.message : "Payment status could not be checked.",
+          });
+          setCompletedRetry(retry);
         }
       })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
     return () => controller.abort();
   }, [isPending, orderId, result, retry, session]);
+
+  const checking = Boolean(
+    result === "success" &&
+    !isPending &&
+    session?.user &&
+    getRole(session.user) === "buyer" &&
+    orderId &&
+    completedRetry !== retry,
+  );
+  const accessError = !isPending && result === "success"
+    ? !orderId
+      ? "The payment return did not include an order reference."
+      : session?.user && getRole(session.user) !== "buyer"
+        ? "Sign in with the buyer account used for this order to check payment status."
+        : null
+    : null;
+  const error = accessError ?? (requestError?.retry === retry ? requestError.message : null);
 
   const content = {
     success: {
@@ -104,13 +113,13 @@ export function PaymentResult({
     <main className="page-shell grid min-h-[65vh] place-items-center py-14">
       <section className="w-full max-w-2xl rounded-3xl border border-border bg-card p-7 text-center sm:p-10">
         <span className={`mx-auto grid size-14 place-items-center rounded-2xl ${result === "success" ? "bg-emerald-500/10 text-emerald-700" : result === "failed" ? "bg-destructive/10 text-destructive" : "bg-accent text-accent-foreground"}`}>
-          <content.Icon className={`size-7 ${loading ? "animate-spin" : ""}`} />
+          <content.Icon className={`size-7 ${checking ? "animate-spin" : ""}`} />
         </span>
         <p className="mt-5 text-xs font-bold uppercase tracking-[0.15em] text-primary">Payment result</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight">{content.title}</h1>
         <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-muted-foreground">{content.description}</p>
         {result === "success" && orderId && <p className="mt-4 break-all font-mono text-xs text-muted-foreground">Order {orderId}</p>}
-        {loading && <p className="mt-5 text-sm text-muted-foreground">Loading verified order status…</p>}
+        {checking && <p className="mt-5 text-sm text-muted-foreground">Loading verified order status…</p>}
         {error && <p role="alert" className="mt-5 rounded-xl border border-destructive/25 bg-background p-3 text-left text-sm text-destructive">{error}</p>}
         {order?.status === "paid" && (
           <div className="mt-7 rounded-2xl border border-border bg-background p-5 text-left">
@@ -125,10 +134,10 @@ export function PaymentResult({
             </div>
           </div>
         )}
-        {result === "success" && !isPending && !session?.user && (
+        {result === "success" && orderId && !isPending && !session?.user && (
           <Link href={`/login?redirectTo=${encodeURIComponent(`/payment/success?orderId=${orderId ?? ""}`)}`} className="mt-6 inline-flex h-11 items-center rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground">Sign in to view your order</Link>
         )}
-        {result === "success" && order?.status !== "paid" && !loading && session?.user && (
+        {result === "success" && order?.status !== "paid" && !checking && session?.user && (
           <Button className="mt-5" variant="outline" onClick={() => setRetry((value) => value + 1)}>Check again</Button>
         )}
         <div className="mt-7 flex flex-wrap justify-center gap-3">

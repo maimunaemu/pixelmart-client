@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { AuthLoading } from "@/components/auth/auth-loading";
 import { isRole, type Role } from "@/lib/auth-utils";
+import { notifyProfileAvatarUpdated } from "@/lib/use-profile-avatar";
 import { toast } from "sonner";
 
 type Profile = {
@@ -136,6 +137,7 @@ export function ProfileForm() {
       }
 
       setProfile(updatedProfile);
+      notifyProfileAvatarUpdated(updatedProfile.id, updatedProfile.image);
       toast.success("Profile updated.");
     } catch (error) {
       toast.error(

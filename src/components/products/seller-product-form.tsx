@@ -7,6 +7,8 @@ import { ArrowLeft } from "lucide-react";
 import { AuthLoading } from "@/components/auth/auth-loading";
 import { Button } from "@/components/ui/button";
 import { apiJson, isRecord, readRecord } from "@/lib/api";
+import { authClient } from "@/lib/auth-client";
+import { getRole } from "@/lib/auth-utils";
 import { toast } from "sonner";
 
 type Category = { id: string; name: string };
@@ -98,6 +100,7 @@ function defaultContentType(file: File) {
 
 export function SellerProductForm({ productId }: { productId?: string }) {
   const router = useRouter();
+  const { data: session, isPending } = authClient.useSession();
   const [values, setValues] = useState<ProductFields>(emptyFields);
   const [categories, setCategories] = useState<Category[]>([]);
   const [file, setFile] = useState<File | null>(null);
@@ -106,6 +109,13 @@ export function SellerProductForm({ productId }: { productId?: string }) {
   const [savedProductId, setSavedProductId] = useState(productId ?? "");
 
   useEffect(() => {
+    if (!isPending && (!session?.user || getRole(session.user) !== "seller")) {
+      router.replace("/unauthorized");
+    }
+  }, [isPending, router, session]);
+
+  useEffect(() => {
+    if (isPending || !session?.user || getRole(session.user) !== "seller") return;
     const controller = new AbortController();
     async function load() {
       try {
@@ -131,7 +141,7 @@ export function SellerProductForm({ productId }: { productId?: string }) {
     }
     void load();
     return () => controller.abort();
-  }, [productId]);
+  }, [isPending, productId, session]);
 
   function update<K extends keyof ProductFields>(key: K, value: ProductFields[K]) {
     setValues((current) => ({ ...current, [key]: value }));
@@ -209,6 +219,7 @@ export function SellerProductForm({ productId }: { productId?: string }) {
     }
   }
 
+  if (isPending || !session?.user || getRole(session.user) !== "seller") return <AuthLoading />;
   if (loading) return <AuthLoading />;
 
   return (

@@ -54,19 +54,19 @@ export function SellerApplicationForm() {
   const { data: session, isPending: sessionPending } = authClient.useSession();
   const router = useRouter();
   const [application, setApplication] = useState<Application | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedApplicant, setLoadedApplicant] = useState("");
+  const [applicationError, setApplicationError] = useState<string | null>(null);
+  const [retry, setRetry] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [storeName, setStoreName] = useState("");
   const [storeDescription, setStoreDescription] = useState("");
+  const buyerId =
+    session?.user && getRole(session.user) === "buyer" ? session.user.id : null;
+  const loading = Boolean(buyerId && buyerId !== loadedApplicant);
 
   useEffect(() => {
-    if (sessionPending) return;
-    if (!session?.user || getRole(session.user) !== "buyer") {
-      setLoading(false);
-      return;
-    }
-
-    setLoading(true);
+    if (sessionPending || !buyerId) return;
+    const applicantId = buyerId;
     const controller = new AbortController();
     async function loadApplication() {
       try {
@@ -92,16 +92,17 @@ export function SellerApplicationForm() {
           setStoreName(loaded.storeName);
           setStoreDescription(loaded.storeDescription);
         }
+        setApplicationError(null);
       } catch (error) {
         if (controller.signal.aborted) return;
-        toast.error(error instanceof Error ? error.message : "Your application could not be loaded.");
+        setApplicationError(error instanceof Error ? error.message : "Your application could not be loaded.");
       } finally {
-        if (!controller.signal.aborted) setLoading(false);
+        if (!controller.signal.aborted) setLoadedApplicant(applicantId);
       }
     }
     void loadApplication();
     return () => controller.abort();
-  }, [router, session, sessionPending]);
+  }, [buyerId, retry, router, sessionPending]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -121,6 +122,7 @@ export function SellerApplicationForm() {
         throw new Error(responseMessage(payload, "Your application could not be submitted."));
       }
       setApplication(submitted);
+      setApplicationError(null);
       toast.success("Your seller application has been submitted.");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Your application could not be submitted.");
@@ -153,6 +155,18 @@ export function SellerApplicationForm() {
       >
         Open your {role} dashboard <ArrowUpRight className="size-4" />
       </Link>
+    );
+  }
+
+  if (applicationError) {
+    return (
+      <div role="alert" className="mt-7 rounded-xl border border-destructive/25 bg-destructive/5 p-5 text-sm">
+        <p className="font-semibold text-foreground">Your application status could not be loaded.</p>
+        <p className="mt-2">{applicationError}</p>
+        <Button type="button" variant="outline" className="mt-4" onClick={() => setRetry((value) => value + 1)}>
+          Try again
+        </Button>
+      </div>
     );
   }
 
