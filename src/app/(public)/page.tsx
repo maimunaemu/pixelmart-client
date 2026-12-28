@@ -114,7 +114,7 @@ export default function HomePage() {
   const heroProduct = featured[0];
   return (
     <div>
-      <section className="relative isolate overflow-hidden border-b border-border bg-[#f0eee8]">
+      <section className="relative isolate overflow-hidden border-b border-border bg-gradient-to-br from-primary/8 via-background to-accent/40">
         <div aria-hidden className="hero-orbit"><span className="hero-orbit__marker" /></div>
         <div className="page-shell relative z-10 grid min-h-[38rem] items-center gap-12 py-16 lg:grid-cols-[1fr_0.88fr] lg:py-20">
           <div>
@@ -146,7 +146,7 @@ export default function HomePage() {
           </div>
 
           <div className="relative mx-auto w-full max-w-[34rem]">
-            <div className="relative aspect-[1.04/1] overflow-hidden rounded-[2rem] border border-[#dcd7ce] bg-[#eeeae2] p-5 shadow-[0_35px_80px_-60px_rgba(16,35,63,0.5)] sm:p-7">
+            <div className="relative aspect-[1.04/1] overflow-hidden rounded-[2rem] border border-primary/20 bg-card/85 p-5 shadow-[0_35px_80px_-60px_rgba(168,30,97,0.28)] backdrop-blur-md sm:p-7">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Featured from the catalogue</p>
@@ -157,7 +157,7 @@ export default function HomePage() {
               {heroProduct ? (
                 <Link href={`/products/${encodeURIComponent(heroProduct._id)}`} className="absolute inset-x-5 bottom-5 top-24 overflow-hidden rounded-[1.4rem] bg-foreground sm:inset-x-7 sm:bottom-7 sm:top-28">
                   <Image src={heroProduct.thumbnail} alt={heroProduct.name} fill unoptimized sizes="(max-width: 1024px) 90vw, 35vw" className="object-cover opacity-75" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#10233f] via-[#10233f]/30 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7">
                     <p className="text-xs font-semibold uppercase tracking-[0.15em] text-white/75">{heroProduct.categoryName} · {heroProduct.fileType}</p>
                     <h2 className="mt-2 max-w-md text-2xl font-semibold leading-tight sm:text-3xl">{heroProduct.name}</h2>
@@ -174,7 +174,7 @@ export default function HomePage() {
               )}
             </div>
             <div className="absolute -bottom-5 -left-3 hidden items-center gap-3 rounded-2xl border border-border bg-card p-3 shadow-sm sm:flex">
-              <span className="grid size-9 place-items-center rounded-full bg-[#e5efdf] text-[#35623d]"><Check className="size-4" /></span>
+              <span className="grid size-9 place-items-center rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"><Check className="size-4" /></span>
               <div><p className="text-xs font-semibold">A good find</p><p className="text-[11px] text-muted-foreground">Ready when you are</p></div>
             </div>
           </div>
@@ -194,7 +194,7 @@ export default function HomePage() {
           {categories.map((category, index) => {
             const Icon = categoryIcons[index % categoryIcons.length];
             return (
-              <Link key={category._id} href={`/explore?category=${encodeURIComponent(category.slug)}`} className="group flex min-h-48 flex-col justify-between rounded-2xl border border-border bg-card p-6 transition-transform hover:-translate-y-1">
+              <Link key={category._id} href={`/explore?category=${encodeURIComponent(category.slug)}`} className="group motion-card flex min-h-48 h-full flex-col justify-between rounded-2xl border border-border bg-card p-6">
                 <div className="flex items-start justify-between">
                   <span className="grid size-11 place-items-center rounded-xl bg-accent text-accent-foreground"><Icon className="size-5" /></span>
                   <span className="text-xs font-semibold text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
@@ -211,7 +211,7 @@ export default function HomePage() {
       </section>
 
       <ProductSection eyebrow="Picked for the shelf" title="Fresh finds from creators." products={featured} error={errors.featured} limit={6} />
-      <section className="border-y border-border bg-[#f0eee8]">
+      <section className="border-y border-border bg-gradient-to-r from-primary/5 via-accent/35 to-primary/5">
         <div className="page-shell grid gap-8 py-12 md:grid-cols-[0.8fr_1.2fr] md:items-center md:py-16">
           <div><p className="text-xs font-bold uppercase tracking-[0.15em] text-primary">Made for thoughtful work</p><h2 className="mt-3 max-w-md text-3xl font-semibold leading-tight tracking-tight">Useful things. Real people behind them.</h2></div>
           <ul className="grid gap-3 sm:grid-cols-3">
@@ -229,7 +229,7 @@ export default function HomePage() {
           <SectionError message={errors.creators} />
           <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {creators.map((creator) => (
-              <Link key={creator.id} href={`/sellers/${encodeURIComponent(creator.id ?? "")}`} className="flex items-center gap-4 rounded-2xl border border-border bg-background p-4 transition-colors hover:bg-muted">
+              <Link key={creator.id} href={`/sellers/${encodeURIComponent(creator.id ?? "")}`} className="motion-card flex min-h-20 items-center gap-4 rounded-2xl border border-border bg-card p-4">
                 {creator.image ? <Image src={creator.image} alt="" width={48} height={48} unoptimized className="size-12 rounded-full object-cover" /> : <span className="grid size-12 place-items-center rounded-full bg-accent font-bold text-accent-foreground">{creator.name.charAt(0).toUpperCase()}</span>}
                 <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{creator.name}</span><span className="text-xs text-muted-foreground">{creator.publishedProducts ?? 0} published products</span></span>
                 <ArrowUpRight className="size-4 shrink-0" />
@@ -247,11 +247,11 @@ export default function HomePage() {
         {reviews.length > 0 ? (
           <div className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {reviews.map((review, index) => (
-              <article key={review._id ?? `${review.reviewerName}-${index}`} className="rounded-2xl border border-border bg-card p-5">
+              <article key={review._id ?? `${review.reviewerName}-${index}`} className="motion-card flex h-full min-h-48 flex-col rounded-2xl border border-border bg-card p-5">
                 <div className="flex items-center gap-1 text-primary" aria-label={`${review.rating} out of 5 stars`}>
                   {Array.from({ length: 5 }, (_, star) => <span key={star} aria-hidden>{star < review.rating ? "★" : "☆"}</span>)}
                 </div>
-                <p className="mt-3 text-sm leading-6">“{review.comment}”</p>
+                <p className="mt-3 flex-1 text-sm leading-6">“{review.comment}”</p>
                 <p className="mt-5 text-xs font-semibold text-muted-foreground">{review.reviewerName}</p>
                 {review.productId && review.productName && (
                   <Link href={`/products/${encodeURIComponent(review.productId)}`} className="mt-2 block truncate text-xs font-semibold text-primary hover:underline">

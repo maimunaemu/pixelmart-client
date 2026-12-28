@@ -7,8 +7,8 @@ import type { Product } from "@/lib/marketplace";
 export function ProductCard({ product }: { product: Product }) {
   const finalPrice = product.discountPrice ?? product.price;
   return (
-    <article className="group overflow-hidden rounded-2xl border border-border bg-card transition-transform hover:-translate-y-1">
-      <Link href={`/products/${encodeURIComponent(product._id)}`} className="block">
+    <article className="group motion-card flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card">
+      <Link href={`/products/${encodeURIComponent(product._id)}`} className="flex h-full flex-col">
         <div className="relative aspect-[4/3] overflow-hidden bg-muted">
           <Image
             src={product.thumbnail}
@@ -22,7 +22,7 @@ export function ProductCard({ product }: { product: Product }) {
             {product.fileType}
           </span>
         </div>
-        <div className="p-4 sm:p-5">
+        <div className="flex flex-1 flex-col p-4 sm:p-5">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="text-[11px] font-semibold uppercase tracking-wide text-primary">{product.categoryName}</p>
@@ -33,7 +33,7 @@ export function ProductCard({ product }: { product: Product }) {
           <p className="mt-2 line-clamp-2 min-h-10 text-sm leading-5 text-muted-foreground">
             {product.shortDescription}
           </p>
-          <div className="mt-4 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+          <div className="mt-auto flex items-center justify-between gap-2 pt-4 text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1">
               <Star className="size-3.5 fill-primary text-primary" />
               {product.ratingAverage.toFixed(1)} ({product.ratingCount})

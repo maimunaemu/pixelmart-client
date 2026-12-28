@@ -11,7 +11,7 @@ const footerLinks = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-foreground/10 bg-foreground text-background">
+    <footer className="border-t border-foreground/10 bg-foreground text-background">
       <div className="page-shell grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr] md:py-14">
         <div className="max-w-sm">
           <Link href="/" className="flex w-fit items-center gap-2.5">

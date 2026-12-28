@@ -155,7 +155,7 @@ export function CartPage() {
               }}
               aria-disabled={hasUnavailableItems}
               tabIndex={hasUnavailableItems ? -1 : undefined}
-              className={`mt-5 flex h-11 items-center justify-center rounded-xl px-4 text-sm font-semibold ${hasUnavailableItems ? "pointer-events-none bg-muted text-muted-foreground" : "bg-primary text-primary-foreground hover:bg-[#ad4528]"}`}
+              className={`mt-5 flex h-11 items-center justify-center rounded-xl px-4 text-sm font-semibold ${hasUnavailableItems ? "pointer-events-none bg-muted text-muted-foreground" : "bg-primary text-primary-foreground hover:bg-primary/90"}`}
             >
               Continue to checkout
             </Link>

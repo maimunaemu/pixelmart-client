@@ -183,7 +183,7 @@ function BarChart({
               <div key={text(item.month, `${index}`)} className="group relative flex h-full min-w-0 flex-1 items-end">
                 <div
                   title={`${text(item.month)}: ${amount}`}
-                  className="w-full rounded-t-md bg-gradient-to-t from-primary to-[#e9a365] transition-opacity group-hover:opacity-75"
+                  className="w-full rounded-t-md bg-gradient-to-t from-primary to-accent transition-opacity group-hover:opacity-75"
                   style={{ height: `${height}%` }}
                 />
                 <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] text-muted-foreground">

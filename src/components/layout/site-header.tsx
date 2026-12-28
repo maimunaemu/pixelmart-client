@@ -173,7 +173,7 @@ export function SiteHeader() {
         <Link
           href="/register"
           onClick={() => setMenuOpen(false)}
-          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-primary px-3 text-xs font-semibold text-primary-foreground transition-colors hover:bg-[#ad4528] lg:gap-2 lg:px-5 lg:text-sm"
+          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-primary px-3 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 lg:gap-2 lg:px-5 lg:text-sm"
         >
           Register
           <ArrowUpRight className="size-4" />

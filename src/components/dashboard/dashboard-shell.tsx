@@ -163,7 +163,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             </div>
           )}
 
-          <main className="px-4 py-7 sm:px-6 sm:py-9 lg:px-8">{children}</main>
+          <main className="dashboard-main px-4 py-7 sm:px-6 sm:py-9 lg:px-8">{children}</main>
         </div>
       </div>
     </div>
