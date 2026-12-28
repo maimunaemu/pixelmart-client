@@ -30,7 +30,7 @@ const navigation: Record<Role, DashboardNavItem[]> = {
   seller: [
     { label: "Overview", section: null, icon: LayoutDashboard },
     { label: "My products", section: "products", icon: Package },
-    { label: "Add product", section: "add-product", icon: Plus },
+    { label: "Add product", section: "products/add", icon: Plus },
     { label: "Sales", section: "sales", icon: ChartNoAxesColumnIncreasing },
     { label: "Earnings", section: "earnings", icon: Wallet },
     { label: "Reviews", section: "reviews", icon: Star },
