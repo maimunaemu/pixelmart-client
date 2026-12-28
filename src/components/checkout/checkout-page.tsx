@@ -13,10 +13,26 @@ import { parseProduct, type Product } from "@/lib/marketplace";
 import { toast } from "sonner";
 
 type CheckoutLine = { item: CartItem; product: Product };
+type CheckoutCustomer = {
+  name: string;
+  phone: string;
+  address: string;
+  city: string;
+  postcode: string;
+  country: string;
+};
 
 export function CheckoutPage() {
   const { data: session, isPending } = authClient.useSession();
   const [lines, setLines] = useState<CheckoutLine[]>([]);
+  const [customer, setCustomer] = useState<CheckoutCustomer>({
+    name: "",
+    phone: "",
+    address: "",
+    city: "",
+    postcode: "",
+    country: "Bangladesh",
+  });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -48,6 +64,12 @@ export function CheckoutPage() {
     return () => controller.abort();
   }, [isPending, session]);
 
+  const checkoutCustomer = {
+    ...customer,
+    name: customer.name || session?.user?.name || "",
+    phone: customer.phone || (typeof session?.user?.phone === "string" ? session.user.phone : ""),
+  };
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitting(true);
@@ -56,14 +78,14 @@ export function CheckoutPage() {
       if (cart.length === 0) throw new Error("Your cart is empty.");
       const payload = readRecord(await apiJson("/orders/checkout", {
         method: "POST",
-        body: JSON.stringify({ items: cart }),
+        body: JSON.stringify({ items: cart, customer: checkoutCustomer }),
       }), "Checkout response");
       if (typeof payload.gatewayUrl !== "string" || typeof payload.orderId !== "string") {
         throw new Error("The payment gateway session response was incomplete.");
       }
       const gatewayUrl = new URL(payload.gatewayUrl);
       if (gatewayUrl.protocol !== "https:") throw new Error("The payment gateway did not provide a secure URL.");
-      window.location.assign(gatewayUrl.toString());
+      window.location.href = gatewayUrl.toString();
     } catch (cause) {
       toast.error(cause instanceof Error ? cause.message : "Checkout could not be started.");
       setSubmitting(false);
@@ -99,11 +121,18 @@ export function CheckoutPage() {
     );
   }
 
-  const total = lines.reduce((sum, line) => sum + (line.product.discountPrice ?? line.product.price) * line.item.quantity, 0);
+  const subtotal = lines.reduce((sum, line) => sum + line.product.price * line.item.quantity, 0);
+  const total = lines.reduce((sum, line) => {
+    const price = line.product.discountPrice !== null && line.product.discountPrice > 0
+      ? line.product.discountPrice
+      : line.product.price;
+    return sum + price * line.item.quantity;
+  }, 0);
+  const discount = subtotal - total;
   return (
     <main className="page-shell py-12 sm:py-16">
       <Link href="/cart" className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" /> Back to cart</Link>
-      <div className="mt-5 grid gap-6 lg:grid-cols-[1fr_21rem]">
+      <form onSubmit={submit} className="mt-5 grid gap-6 lg:grid-cols-[1fr_21rem]">
         <section>
           <p className="text-xs font-bold uppercase tracking-[0.15em] text-primary">Secure checkout</p>
           <h1 className="mt-2 text-4xl font-semibold tracking-tight">Review your order.</h1>
@@ -130,19 +159,52 @@ export function CheckoutPage() {
               ))}
             </div>
           )}
+          {lines.length > 0 && (
+            <section className="mt-6 rounded-2xl border border-border bg-card p-5 sm:p-6">
+              <h2 className="text-lg font-semibold">Customer details for SSLCommerz</h2>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <label className="grid gap-1.5 text-sm font-medium">
+                  Name
+                  <input required maxLength={100} value={checkoutCustomer.name} onChange={(event) => setCustomer((value) => ({ ...value, name: event.target.value }))} className="h-10 rounded-xl border border-input bg-background px-3" />
+                </label>
+                <label className="grid gap-1.5 text-sm font-medium">
+                  Phone
+                  <input required type="tel" maxLength={32} value={checkoutCustomer.phone} onChange={(event) => setCustomer((value) => ({ ...value, phone: event.target.value }))} className="h-10 rounded-xl border border-input bg-background px-3" />
+                </label>
+                <label className="grid gap-1.5 text-sm font-medium sm:col-span-2">
+                  Billing address
+                  <input required maxLength={200} value={customer.address} onChange={(event) => setCustomer((value) => ({ ...value, address: event.target.value }))} className="h-10 rounded-xl border border-input bg-background px-3" />
+                </label>
+                <label className="grid gap-1.5 text-sm font-medium">
+                  City
+                  <input required maxLength={100} value={customer.city} onChange={(event) => setCustomer((value) => ({ ...value, city: event.target.value }))} className="h-10 rounded-xl border border-input bg-background px-3" />
+                </label>
+                <label className="grid gap-1.5 text-sm font-medium">
+                  Postal code
+                  <input required maxLength={20} value={customer.postcode} onChange={(event) => setCustomer((value) => ({ ...value, postcode: event.target.value }))} className="h-10 rounded-xl border border-input bg-background px-3" />
+                </label>
+                <label className="grid gap-1.5 text-sm font-medium sm:col-span-2">
+                  Country
+                  <input required maxLength={56} value={customer.country} onChange={(event) => setCustomer((value) => ({ ...value, country: event.target.value }))} className="h-10 rounded-xl border border-input bg-background px-3" />
+                </label>
+              </div>
+            </section>
+          )}
         </section>
         <aside className="h-fit rounded-2xl border border-border bg-card p-5 sm:p-6">
-          <h2 className="text-lg font-semibold">Payment</h2>
+          <h2 className="text-lg font-semibold">Order summary</h2>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">You’ll complete payment on SSLCommerz’s secure gateway. A download is unlocked only after payment is verified.</p>
-          <div className="mt-5 flex justify-between border-t border-border pt-4 text-sm"><span>Estimated total</span><strong>{money(total)}</strong></div>
-          <form onSubmit={submit}>
-            <Button type="submit" disabled={submitting || lines.length === 0 || Boolean(error)} className="mt-5 h-11 w-full rounded-xl">
-              {submitting ? "Connecting to payment…" : "Continue to SSLCommerz"}
-            </Button>
-          </form>
+          <div className="mt-5 grid gap-3 border-t border-border pt-4 text-sm">
+            <div className="flex justify-between"><span className="text-muted-foreground">Subtotal</span><span>{money(subtotal)}</span></div>
+            <div className="flex justify-between"><span className="text-muted-foreground">Discount</span><span>−{money(discount)}</span></div>
+            <div className="flex justify-between border-t border-border pt-3 font-semibold"><span>Final amount</span><strong>{money(total)}</strong></div>
+          </div>
+          <Button type="submit" disabled={submitting || lines.length === 0 || Boolean(error)} className="mt-5 h-11 w-full rounded-xl">
+            {submitting ? "Connecting to payment…" : "Continue to SSLCommerz"}
+          </Button>
           <p className="mt-3 text-center text-xs text-muted-foreground">Prices are rechecked before the order is created.</p>
         </aside>
-      </div>
+      </form>
     </main>
   );
 }
