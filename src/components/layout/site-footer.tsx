@@ -11,7 +11,7 @@ const footerLinks = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-foreground/10 bg-foreground text-background">
+    <footer className="border-t border-strong-surface-foreground/15 bg-strong-surface text-strong-surface-foreground">
       <div className="page-shell grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr] md:py-14">
         <div className="max-w-sm">
           <Link href="/" className="flex w-fit items-center gap-2.5">
@@ -20,14 +20,14 @@ export function SiteFooter() {
             </span>
             <span className="text-lg font-bold tracking-tight">PixelMart</span>
           </Link>
-          <p className="mt-4 text-sm leading-6 text-background/70">
+          <p className="mt-4 text-sm leading-6 text-strong-surface-foreground/70">
             A considered marketplace for useful digital goods, built around the
             people who make them.
           </p>
         </div>
 
         <div>
-          <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-background/55">
+          <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-strong-surface-foreground/55">
             Explore
           </h2>
           <ul className="mt-4 grid gap-3">
@@ -35,7 +35,7 @@ export function SiteFooter() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="inline-flex items-center gap-1 text-sm font-medium text-background/85 hover:text-background"
+                  className="inline-flex items-center gap-1 text-sm font-medium text-strong-surface-foreground/85 hover:text-strong-surface-foreground"
                 >
                   {link.label}
                   <ArrowUpRight className="size-3.5 opacity-50" />
@@ -46,11 +46,11 @@ export function SiteFooter() {
         </div>
 
         <div className="md:justify-self-end">
-          <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-background/55">
+          <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-strong-surface-foreground/55">
             Say hello
           </h2>
           <a
-            className="mt-4 inline-block text-sm font-semibold text-background/90 hover:text-background"
+            className="mt-4 inline-block text-sm font-semibold text-strong-surface-foreground/90 hover:text-strong-surface-foreground"
             href="mailto:hello@pixelmart.example"
           >
             hello@pixelmart.example
@@ -75,8 +75,8 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-      <div className="border-t border-background/15">
-        <div className="page-shell flex flex-col gap-2 py-4 text-xs text-background/60 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-strong-surface-foreground/15">
+        <div className="page-shell flex flex-col gap-2 py-4 text-xs text-strong-surface-foreground/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} PixelMart. Made for makers.</p>
           <p>Digital goods, thoughtfully shared.</p>
         </div>

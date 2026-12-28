@@ -52,7 +52,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           const active = activeItem === item;
           const inactiveClass = mobile
             ? "text-muted-foreground hover:bg-muted hover:text-foreground"
-            : "text-background/75 hover:bg-background/10 hover:text-background";
+            : "text-strong-surface-foreground/75 hover:bg-strong-surface-foreground/10 hover:text-strong-surface-foreground";
 
           return (
             <Link
@@ -77,7 +77,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen">
       <div className="flex min-h-screen">
-        <aside className="hidden w-64 shrink-0 flex-col bg-foreground px-4 py-5 text-background md:flex">
+        <aside className="hidden w-64 shrink-0 flex-col bg-strong-surface px-4 py-5 text-strong-surface-foreground md:flex">
           <Link href="/" className="flex items-center gap-2.5 px-2">
             <span className="grid size-9 place-items-center rounded-xl bg-primary text-sm font-black text-primary-foreground">
               P.
@@ -85,7 +85,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             <span className="text-lg font-bold tracking-tight">PixelMart</span>
           </Link>
           <div className="mt-9 px-3">
-            <p className="text-[10px] font-bold uppercase tracking-[0.17em] text-background/55">
+            <p className="text-[10px] font-bold uppercase tracking-[0.17em] text-strong-surface-foreground/55">
               {role} workspace
             </p>
           </div>
@@ -93,7 +93,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           <button
             type="button"
             onClick={signOut}
-            className="flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium text-background/75 transition-colors hover:bg-background/10 hover:text-background"
+            className="flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium text-strong-surface-foreground/75 transition-colors hover:bg-strong-surface-foreground/10 hover:text-strong-surface-foreground"
           >
             <LogOut className="size-4" />
             Sign out

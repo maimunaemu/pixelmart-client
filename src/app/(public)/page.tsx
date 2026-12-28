@@ -133,7 +133,7 @@ export default function HomePage() {
                 <span className="sr-only">Search digital products</span>
                 <input type="search" name="search" maxLength={100} placeholder="Search digital products" className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground" />
               </label>
-              <button type="submit" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-[#ad4528]">
+              <button type="submit" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
                 Find something good <ArrowRight className="size-4" />
               </button>
             </form>
@@ -155,7 +155,7 @@ export default function HomePage() {
                 <span className="grid size-10 place-items-center rounded-full bg-card"><ArrowUpRight className="size-4" /></span>
               </div>
               {heroProduct ? (
-                <Link href={`/products/${encodeURIComponent(heroProduct._id)}`} className="absolute inset-x-5 bottom-5 top-24 overflow-hidden rounded-[1.4rem] bg-foreground sm:inset-x-7 sm:bottom-7 sm:top-28">
+                <Link href={`/products/${encodeURIComponent(heroProduct._id)}`} className="absolute inset-x-5 bottom-5 top-24 overflow-hidden rounded-[1.4rem] bg-strong-surface sm:inset-x-7 sm:bottom-7 sm:top-28">
                   <Image src={heroProduct.thumbnail} alt={heroProduct.name} fill unoptimized sizes="(max-width: 1024px) 90vw, 35vw" className="object-cover opacity-75" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7">

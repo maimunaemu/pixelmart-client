@@ -186,7 +186,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border/80 bg-background/95 backdrop-blur">
       <div className="page-shell flex h-[4.5rem] items-center justify-between gap-3 lg:gap-6">
         <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="PixelMart home">
-          <span className="grid size-9 place-items-center rounded-xl bg-foreground text-sm font-black text-background">
+          <span className="grid size-9 place-items-center rounded-xl bg-strong-surface text-sm font-black text-strong-surface-foreground">
             P.
           </span>
           <span className="text-lg font-bold tracking-tight">PixelMart</span>

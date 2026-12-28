@@ -139,7 +139,7 @@ export function SellerApplicationForm() {
     return (
       <Link
         href="/login?redirectTo=%2Fbecome-a-seller"
-        className="mt-7 inline-flex h-11 items-center gap-2 rounded-xl bg-foreground px-5 text-sm font-semibold text-background transition-colors hover:bg-foreground/90"
+        className="mt-7 inline-flex h-11 items-center gap-2 rounded-xl bg-strong-surface px-5 text-sm font-semibold text-strong-surface-foreground transition-colors hover:bg-strong-surface/90"
       >
         Sign in to apply <ArrowUpRight className="size-4" />
       </Link>
@@ -151,7 +151,7 @@ export function SellerApplicationForm() {
     return (
       <Link
         href={dashboardPath(role)}
-        className="mt-7 inline-flex h-11 items-center gap-2 rounded-xl bg-foreground px-5 text-sm font-semibold text-background transition-colors hover:bg-foreground/90"
+        className="mt-7 inline-flex h-11 items-center gap-2 rounded-xl bg-strong-surface px-5 text-sm font-semibold text-strong-surface-foreground transition-colors hover:bg-strong-surface/90"
       >
         Open your {role} dashboard <ArrowUpRight className="size-4" />
       </Link>

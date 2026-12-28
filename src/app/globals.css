@@ -11,6 +11,8 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-strong-surface: var(--strong-surface);
+  --color-strong-surface-foreground: var(--strong-surface-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -42,6 +44,8 @@
   --popover-foreground: #351127;
   --primary: #a81e61;
   --primary-foreground: #ffffff;
+  --strong-surface: #351127;
+  --strong-surface-foreground: #fff7fb;
   --secondary: #f6e5ee;
   --secondary-foreground: #4a1b36;
   --muted: #f6eaf0;
@@ -68,6 +72,8 @@
   --popover-foreground: #fff0f7;
   --primary: #f08bb8;
   --primary-foreground: #321023;
+  --strong-surface: #261321;
+  --strong-surface-foreground: #fff0f7;
   --secondary: #392137;
   --secondary-foreground: #fbeaf3;
   --muted: #2c1928;
