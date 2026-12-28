@@ -26,7 +26,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
     const href = item.section
       ? `${dashboardPath(role)}/${item.section}`
       : dashboardPath(role);
-    return pathname === href || (item.section && pathname.startsWith(`${href}/`));
+    return pathname === href;
   });
 
   async function signOut() {
@@ -48,8 +48,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           const href = item.section
             ? `${dashboardPath(role)}/${item.section}`
             : dashboardPath(role);
-          const active =
-            pathname === href || (item.section && pathname.startsWith(`${href}/`));
+          const active = activeItem === item;
           const inactiveClass = mobile
             ? "text-muted-foreground hover:bg-muted hover:text-foreground"
             : "text-background/75 hover:bg-background/10 hover:text-background";
