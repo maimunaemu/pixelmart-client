@@ -5,6 +5,19 @@ import Image from "next/image";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight, RefreshCw, Star } from "lucide-react";
+import {
+  Bar,
+  BarChart as RechartsBarChart,
+  CartesianGrid,
+  Cell,
+  Label,
+  Pie,
+  PieChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { AuthLoading } from "@/components/auth/auth-loading";
 import { ProfileForm } from "@/components/profile/profile-form";
 import { SellerProductForm } from "@/components/products/seller-product-form";
@@ -198,6 +211,173 @@ function BarChart({
   );
 }
 
+function formatMonth(value: unknown): string {
+  const month = text(value, "");
+  const match = /^(\d{4})-(\d{2})$/.exec(month);
+  if (!match) return month;
+  return new Intl.DateTimeFormat(undefined, { month: "short", year: "2-digit" }).format(
+    new Date(Number(match[1]), Number(match[2]) - 1, 1),
+  );
+}
+
+function axisNumber(value: unknown): string {
+  return new Intl.NumberFormat(undefined, {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  }).format(number(value));
+}
+
+function AdminBarChart({
+  title,
+  data,
+  valueKey,
+  valueLabel,
+  emptyMessage,
+  formatValue = axisNumber,
+}: {
+  title: string;
+  data: Row[];
+  valueKey: string;
+  valueLabel: string;
+  emptyMessage: string;
+  formatValue?: (value: number) => string;
+}) {
+  return (
+    <section className="h-full min-h-[22rem] rounded-2xl border border-border bg-background p-5 sm:p-6">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">Activity</p>
+          <h2 className="mt-1 text-lg font-semibold">{title}</h2>
+        </div>
+        <span className="text-xs text-muted-foreground">{valueLabel}</span>
+      </div>
+      {data.length === 0 ? (
+        <p className="mt-8 text-sm text-muted-foreground">{emptyMessage}</p>
+      ) : (
+        <div className="mt-5 h-64 min-w-0">
+          <ResponsiveContainer width="100%" height="100%">
+            <RechartsBarChart data={data} margin={{ top: 8, right: 8, bottom: 4, left: -16 }}>
+              <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} />
+              <XAxis
+                dataKey="month"
+                tickFormatter={formatMonth}
+                tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
+                tickLine={false}
+                axisLine={{ stroke: "var(--border)" }}
+                minTickGap={16}
+              />
+              <YAxis
+                allowDecimals={valueKey === "revenue"}
+                tickFormatter={axisNumber}
+                tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
+                tickLine={false}
+                axisLine={false}
+                width={48}
+              />
+              <Tooltip
+                labelFormatter={formatMonth}
+                formatter={(value) => [formatValue(number(value)), valueLabel]}
+                contentStyle={{
+                  border: "1px solid var(--border)",
+                  borderRadius: "0.75rem",
+                  backgroundColor: "var(--popover)",
+                  color: "var(--popover-foreground)",
+                }}
+                labelStyle={{ color: "var(--popover-foreground)", fontWeight: 600 }}
+                itemStyle={{ color: "var(--primary)" }}
+                cursor={{ fill: "var(--muted)", opacity: 0.45 }}
+              />
+              <Bar dataKey={valueKey} name={valueLabel} fill="var(--primary)" radius={[6, 6, 0, 0]} maxBarSize={48} />
+            </RechartsBarChart>
+          </ResponsiveContainer>
+        </div>
+      )}
+    </section>
+  );
+}
+
+const categoryColors = ["#a81e61", "#5268a7", "#39846d", "#b96e35", "#80549e", "#c44f55"];
+
+function CategoryDistributionChart({ data }: { data: Row[] }) {
+  const categories = data.map((item) => ({
+    category: text(item.category, "Uncategorized"),
+    products: Math.max(0, number(item.products)),
+  }));
+  const totalProducts = categories.reduce((total, item) => total + item.products, 0);
+
+  return (
+    <section className="h-full min-h-[22rem] rounded-2xl border border-border bg-background p-5 sm:p-6">
+      <div>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">Catalog</p>
+        <h2 className="mt-1 text-lg font-semibold">Product category distribution</h2>
+      </div>
+      {categories.length === 0 || totalProducts === 0 ? (
+        <p className="mt-8 text-sm text-muted-foreground">No product categories to display yet.</p>
+      ) : (
+        <div className="mt-4 grid min-w-0 grid-cols-1 items-center gap-2 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+          <div className="h-56 min-w-0">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie
+                  data={categories}
+                  dataKey="products"
+                  nameKey="category"
+                  innerRadius="57%"
+                  outerRadius="82%"
+                  paddingAngle={2}
+                  stroke="var(--background)"
+                  strokeWidth={2}
+                >
+                  {categories.map((category, index) => (
+                    <Cell key={category.category} fill={categoryColors[index % categoryColors.length]} />
+                  ))}
+                  <Label
+                    value={totalProducts}
+                    position="center"
+                    fill="var(--foreground)"
+                    fontSize={20}
+                    fontWeight={700}
+                  />
+                </Pie>
+                <Tooltip
+                  formatter={(value) => [`${number(value)} products`, "Products"]}
+                  contentStyle={{
+                    border: "1px solid var(--border)",
+                    borderRadius: "0.75rem",
+                    backgroundColor: "var(--popover)",
+                    color: "var(--popover-foreground)",
+                  }}
+                  labelStyle={{ color: "var(--popover-foreground)", fontWeight: 600 }}
+                />
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
+          <ul className="grid max-h-56 content-center gap-2 overflow-y-auto">
+            {categories.map((category, index) => {
+              const percentage = (category.products / totalProducts) * 100;
+              const formattedPercentage =
+                percentage > 0 && percentage < 0.1 ? "<0.1%" : `${percentage.toFixed(1)}%`;
+              return (
+                <li key={category.category} className="flex min-w-0 items-center gap-2 text-sm">
+                  <span
+                    aria-hidden="true"
+                    className="size-3 shrink-0 rounded-full"
+                    style={{ backgroundColor: categoryColors[index % categoryColors.length] }}
+                  />
+                  <span className="min-w-0 flex-1 truncate">{category.category}</span>
+                  <span className="shrink-0 tabular-nums text-muted-foreground">
+                    {category.products} ({formattedPercentage})
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+    </section>
+  );
+}
+
 function PaginationControls({
   pagination,
   onChange,
@@ -300,6 +480,8 @@ function Overview({ role, payload }: { role: Role; payload: unknown }) {
     );
   }
   const monthlySales = Array.isArray(root.monthlySales) ? root.monthlySales.filter((item): item is Row => typeof item === "object" && item !== null) : [];
+  const registrations = Array.isArray(root.registrations) ? root.registrations.filter((item): item is Row => typeof item === "object" && item !== null) : [];
+  const categoryDistribution = Array.isArray(root.categoryDistribution) ? root.categoryDistribution.filter((item): item is Row => typeof item === "object" && item !== null) : [];
   return (
     <div className="grid gap-6">
       <StatCards stats={[
@@ -308,9 +490,30 @@ function Overview({ role, payload }: { role: Role; payload: unknown }) {
         { label: "Products", value: String(number(stats.totalProducts)) },
         { label: "Verified gross revenue", value: money(stats.verifiedGrossRevenue) },
       ]} />
-      <div className="grid gap-6 lg:grid-cols-2">
-        <BarChart title="Monthly order revenue" data={monthlySales} valueKey="revenue" valueLabel="BDT" />
-        <BarChart title="User registrations" data={Array.isArray(root.registrations) ? root.registrations.filter((item): item is Row => typeof item === "object" && item !== null) : []} valueKey="users" valueLabel="New users" />
+      <div className="grid gap-6 md:grid-cols-2">
+        <AdminBarChart
+          title="Monthly order revenue"
+          data={monthlySales}
+          valueKey="revenue"
+          valueLabel="BDT"
+          emptyMessage="No paid-order revenue recorded yet."
+          formatValue={money}
+        />
+        <AdminBarChart
+          title="User registrations"
+          data={registrations}
+          valueKey="users"
+          valueLabel="New users"
+          emptyMessage="No user registrations recorded yet."
+        />
+        <AdminBarChart
+          title="Monthly sales"
+          data={monthlySales}
+          valueKey="orders"
+          valueLabel="Paid orders"
+          emptyMessage="No monthly paid orders recorded yet."
+        />
+        <CategoryDistributionChart data={categoryDistribution} />
       </div>
       <p className="text-xs text-muted-foreground">
         Pending product approvals: {number(stats.pendingApprovals)} · Total orders: {number(stats.totalOrders)} · Buyers: {number(stats.totalBuyers)}
