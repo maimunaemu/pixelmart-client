@@ -2,8 +2,21 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight, Check, Layers3, Palette, Search, Sparkles } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ClipboardCheck,
+  CreditCard,
+  Download,
+  Layers3,
+  Palette,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  Store,
+} from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { BuildStudio } from "@/components/home/build-studio";
 import { ProductCard } from "@/components/products/product-card";
 import { apiJson } from "@/lib/api";
@@ -20,11 +33,67 @@ import {
 type Review = ReturnType<typeof readProductReviews>[number];
 
 const categoryIcons = [Layers3, Sparkles, Palette];
-const highlights = [
-  "Independent creators, not anonymous catalogs",
-  "Clear product details before you purchase",
-  "One-time purchases with instant access",
+const whyBenefits = [
+  {
+    title: "Secure purchases",
+    description: "Payments are verified by our server through SSLCommerz.",
+    Icon: ShieldCheck,
+  },
+  {
+    title: "Instant downloads",
+    description: "Available as soon as payment is confirmed.",
+    Icon: Download,
+  },
+  {
+    title: "Creator-friendly selling tools",
+    description: "Upload products, track sales and earnings, and keep 90% of every sale.",
+    Icon: Store,
+  },
+  {
+    title: "Transparent product information",
+    description: "File type, size, price, and verified reviews are shown before you buy.",
+    Icon: ClipboardCheck,
+  },
 ];
+const purchaseSteps = [
+  {
+    title: "Discover",
+    description: "Find creator-made products and compare details and verified reviews.",
+    Icon: Search,
+  },
+  {
+    title: "Pay securely",
+    description: "Check out confidently while our server verifies your payment.",
+    Icon: CreditCard,
+  },
+  {
+    title: "Download",
+    description: "Access your purchase as soon as payment is confirmed.",
+    Icon: Download,
+  },
+];
+
+function RevealCard({
+  children,
+  index,
+  reduceMotion,
+}: {
+  children: ReactNode;
+  index: number;
+  reduceMotion: boolean | null;
+}) {
+  return (
+    <motion.div
+      className="h-full"
+      initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.42, delay: index * 0.07, ease: "easeOut" }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 function SectionError({ message }: { message?: string }) {
   if (!message) return null;
@@ -70,6 +139,7 @@ function ProductSection({
 }
 
 export default function HomePage() {
+  const reduceMotion = useReducedMotion();
   const [featured, setFeatured] = useState<Product[]>([]);
   const [trending, setTrending] = useState<Product[]>([]);
   const [recent, setRecent] = useState<Product[]>([]);
@@ -179,11 +249,49 @@ export default function HomePage() {
 
       <ProductSection eyebrow="Picked for the shelf" title="Fresh finds from creators." products={featured} error={errors.featured} limit={6} />
       <section className="border-y border-border bg-gradient-to-r from-primary/5 via-accent/35 to-primary/5">
-        <div className="page-shell grid gap-8 py-12 md:grid-cols-[0.8fr_1.2fr] md:items-center md:py-16">
-          <div><p className="text-xs font-bold uppercase tracking-[0.15em] text-primary">Made for thoughtful work</p><h2 className="mt-3 max-w-md text-3xl font-semibold leading-tight tracking-tight">Useful things. Real people behind them.</h2></div>
-          <ul className="grid gap-3 sm:grid-cols-3">
-            {highlights.map((highlight) => <li key={highlight} className="flex gap-3 rounded-xl border border-border bg-background p-4 text-sm leading-6"><Check className="mt-1 size-4 shrink-0 text-primary" />{highlight}</li>)}
-          </ul>
+        <div className="page-shell py-14 sm:py-16">
+          <div className="mb-8">
+            <p className="text-xs font-bold uppercase tracking-[0.15em] text-primary">Made for thoughtful work</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Why Choose PixelMart</h2>
+          </div>
+          <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {whyBenefits.map(({ title, description, Icon }, index) => (
+              <RevealCard key={title} index={index} reduceMotion={reduceMotion}>
+                <article className="motion-card flex h-full min-h-56 flex-col rounded-2xl border border-border bg-card p-5 sm:p-6">
+                  <span className="grid size-12 place-items-center rounded-xl bg-accent text-accent-foreground">
+                    <Icon aria-hidden="true" className="size-5" />
+                  </span>
+                  <h3 className="mt-5 text-lg font-semibold">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
+                </article>
+              </RevealCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="page-shell py-14 sm:py-16">
+        <div className="mb-8">
+          <p className="text-xs font-bold uppercase tracking-[0.15em] text-primary">Simple from start to finish</p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">How It Works</h2>
+        </div>
+        <div className="grid auto-rows-fr gap-4 md:grid-cols-3">
+          {purchaseSteps.map(({ title, description, Icon }, index) => (
+            <RevealCard key={title} index={index} reduceMotion={reduceMotion}>
+              <article className="motion-card flex h-full min-h-52 flex-col rounded-2xl border border-border bg-card p-5 sm:p-6">
+                <div className="flex items-start justify-between">
+                  <span className="grid size-12 place-items-center rounded-xl bg-accent text-accent-foreground">
+                    <Icon aria-hidden="true" className="size-5" />
+                  </span>
+                  <span className="text-sm font-semibold text-muted-foreground">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <h3 className="mt-5 text-lg font-semibold">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
+              </article>
+            </RevealCard>
+          ))}
         </div>
       </section>
       <ProductSection eyebrow="Popular this week" title="Made things people love." products={trending} error={errors.trending} limit={6} />
