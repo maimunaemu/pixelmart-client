@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -8,7 +8,7 @@ import { AuthLoading } from "@/components/auth/auth-loading";
 import { isRole, type Role } from "@/lib/auth-utils";
 import { notifyProfileAvatarUpdated } from "@/lib/use-profile-avatar";
 import { authClient } from "@/lib/auth-client";
-import { ProfilePhotoField } from "@/components/profile/profile-photo-field";
+import { uploadImageToImgbb } from "@/lib/imgbb";
 import { toast } from "sonner";
 
 type Profile = {
@@ -63,12 +63,37 @@ export function ProfileForm() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [name, setName] = useState("");
   const [image, setImage] = useState("");
   const [phone, setPhone] = useState("");
   const [bio, setBio] = useState("");
   const router = useRouter();
   const pathname = usePathname();
+
+  async function uploadProfilePhoto(event: ChangeEvent<HTMLInputElement>) {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    input.value = "";
+    if (!file) return;
+
+    if (file.size > 2 * 1024 * 1024) {
+      toast.error("Choose an image that is 2 MB or smaller.");
+      return;
+    }
+
+    setUploading(true);
+    try {
+      setImage(await uploadImageToImgbb(file));
+      toast.success("Profile photo uploaded. Press Save changes to apply it.");
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "The image could not be uploaded.",
+      );
+    } finally {
+      setUploading(false);
+    }
+  }
 
   useEffect(() => {
     const controller = new AbortController();
@@ -244,7 +269,48 @@ export function ProfileForm() {
               className="h-11 rounded-xl border border-input bg-muted px-4 text-muted-foreground outline-none"
             />
           </label>
-          <ProfilePhotoField imageUrl={image} onImageUrlChange={setImage} />
+          <div className="grid gap-3">
+            <div className="flex items-center gap-4">
+              {image ? (
+                <Image
+                  src={image}
+                  alt="Profile photo preview"
+                  width={56}
+                  height={56}
+                  unoptimized
+                  className="size-14 rounded-full object-cover"
+                />
+              ) : (
+                <span className="grid size-14 place-items-center rounded-full bg-accent text-xl font-bold text-accent-foreground">
+                  {name.charAt(0).toUpperCase()}
+                </span>
+              )}
+              <label className="flex min-h-11 flex-1 cursor-pointer items-center justify-between gap-3 rounded-xl border border-dashed border-border px-4 py-2 text-xs font-medium text-muted-foreground transition hover:border-primary hover:text-foreground">
+                <span>{uploading ? "Uploading…" : "Upload a profile photo"}</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  disabled={uploading}
+                  onChange={uploadProfilePhoto}
+                  className="sr-only"
+                />
+                <span className="shrink-0 text-primary">
+                  {uploading ? "Please wait…" : "Choose file"}
+                </span>
+              </label>
+            </div>
+            <label className="grid gap-2 text-sm font-medium">
+              Profile photo URL
+              <input
+                type="url"
+                value={image}
+                onChange={(event) => setImage(event.target.value)}
+                placeholder="https://example.com/photo.jpg"
+                disabled={uploading}
+                className="h-11 rounded-xl border border-input bg-background px-4 outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 disabled:opacity-60"
+              />
+            </label>
+          </div>
           <label className="grid gap-2 text-sm font-medium">
             Phone
             <input
@@ -271,8 +337,12 @@ export function ProfileForm() {
             </span>
           </label>
           <div className="flex justify-end">
-            <Button type="submit" disabled={saving} className="min-w-36 rounded-xl">
-              {saving ? "Saving…" : "Save changes"}
+            <Button
+              type="submit"
+              disabled={saving || uploading}
+              className="min-w-36 rounded-xl"
+            >
+              {uploading ? "Uploading…" : saving ? "Saving…" : "Save changes"}
             </Button>
           </div>
         </form>
