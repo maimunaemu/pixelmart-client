@@ -589,7 +589,9 @@ function DashboardSection({
         return (
           <div className="flex flex-wrap gap-2">
             <Link href={`/dashboard/seller/products/${encodeURIComponent(id)}/edit`} className="rounded-lg border border-border px-3 py-1.5 text-xs font-semibold hover:bg-muted">Edit</Link>
-            {row.status !== "archived" && <Button size="sm" variant="outline" onClick={() => void perform(`/products/${id}/archive`, { method: "POST" })}>Archive</Button>}
+            {row.status === "archived"
+              ? <Button size="sm" variant="outline" onClick={() => void perform(`/products/${id}/unarchive`, { method: "POST" })}>Unarchive</Button>
+              : <Button size="sm" variant="outline" onClick={() => void perform(`/products/${id}/archive`, { method: "POST" })}>Archive</Button>}
             <Button size="sm" variant="destructive" onClick={() => { if (window.confirm("Permanently delete this product? Products with orders can only be archived.")) void perform(`/products/${id}`, { method: "DELETE" }); }}>Delete</Button>
           </div>
         );
@@ -659,7 +661,9 @@ function DashboardSection({
               const reason = window.prompt("Reason for rejecting this product:");
               if (reason?.trim()) void perform(`/admin/products/${id}/reject`, { method: "POST", body: JSON.stringify({ reason: reason.trim() }) });
             }}>Reject</Button>}
-            {row.status !== "archived" && <Button size="sm" variant="outline" onClick={() => void perform(`/admin/products/${id}/archive`, { method: "POST" })}>Archive</Button>}
+            {row.status === "archived"
+              ? <Button size="sm" variant="outline" onClick={() => void perform(`/admin/products/${id}/unarchive`, { method: "POST" })}>Unarchive</Button>
+              : <Button size="sm" variant="outline" onClick={() => void perform(`/admin/products/${id}/archive`, { method: "POST" })}>Archive</Button>}
             <Button size="sm" variant="destructive" onClick={() => { if (window.confirm("Permanently delete this product? Products with purchases can only be archived.")) void perform(`/admin/products/${id}`, { method: "DELETE" }); }}>Delete</Button>
           </div>
         );
