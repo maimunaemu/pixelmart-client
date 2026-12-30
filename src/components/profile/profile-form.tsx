@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { AuthLoading } from "@/components/auth/auth-loading";
 import { isRole, type Role } from "@/lib/auth-utils";
 import { notifyProfileAvatarUpdated } from "@/lib/use-profile-avatar";
+import { authClient } from "@/lib/auth-client";
+import { ProfilePhotoField } from "@/components/profile/profile-photo-field";
 import { toast } from "sonner";
 
 type Profile = {
@@ -57,6 +59,7 @@ function errorMessage(value: unknown, fallback: string) {
 }
 
 export function ProfileForm() {
+  const { refetch: refetchSession } = authClient.useSession();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -137,6 +140,7 @@ export function ProfileForm() {
       }
 
       setProfile(updatedProfile);
+      await refetchSession();
       notifyProfileAvatarUpdated(updatedProfile.id, updatedProfile.image);
       toast.success("Profile updated.");
     } catch (error) {
@@ -240,16 +244,7 @@ export function ProfileForm() {
               className="h-11 rounded-xl border border-input bg-muted px-4 text-muted-foreground outline-none"
             />
           </label>
-          <label className="grid gap-2 text-sm font-medium">
-            Profile photo URL
-            <input
-              type="url"
-              value={image}
-              onChange={(event) => setImage(event.target.value)}
-              placeholder="https://example.com/photo.jpg"
-              className="h-11 rounded-xl border border-input bg-background px-4 outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
-            />
-          </label>
+          <ProfilePhotoField imageUrl={image} onImageUrlChange={setImage} />
           <label className="grid gap-2 text-sm font-medium">
             Phone
             <input
