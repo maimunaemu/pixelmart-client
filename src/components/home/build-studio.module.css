@@ -1,0 +1,944 @@
+.studio {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  padding: clamp(2rem, 5vw, 4.25rem) 1rem clamp(2.5rem, 5vw, 4rem);
+}
+
+.studio::before,
+.studio::after {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+}
+
+.studio::before {
+  inset: -35% -15%;
+  background:
+    radial-gradient(48% 55% at 50% 50%, color-mix(in srgb, var(--primary) 19%, transparent), transparent 72%),
+    radial-gradient(32% 42% at 18% 65%, color-mix(in srgb, var(--accent) 84%, transparent), transparent 78%);
+  filter: blur(1.5rem);
+}
+
+.studio::after {
+  inset: 0;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--background) 28%, transparent));
+}
+
+.editor {
+  box-sizing: border-box;
+  display: grid;
+  width: min(100%, 1100px);
+  aspect-ratio: 2.1 / 1;
+  grid-template-rows: 2.8rem minmax(0, 1fr);
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--primary) 24%, var(--border));
+  border-radius: 1.25rem;
+  background: var(--card);
+  box-shadow:
+    0 2.5rem 6rem -3rem color-mix(in srgb, var(--primary) 35%, transparent),
+    0 1rem 2rem -1.5rem rgb(20 8 17 / 35%);
+  color: var(--foreground);
+}
+
+.titlebar {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--card) 86%, var(--accent));
+  font-size: 0.68rem;
+}
+
+.windowControls {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.35rem;
+}
+
+.windowControls i {
+  width: 0.52rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 40%, var(--border));
+}
+
+.windowControls i:first-child {
+  background: #e887a6;
+}
+
+.windowControls i:nth-child(2) {
+  background: #e8ba72;
+}
+
+.windowControls i:nth-child(3) {
+  background: #8ebba4;
+}
+
+.projectTitle {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.55rem;
+  overflow: hidden;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.projectDivider,
+.projectName {
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+
+.projectName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.draftLabel {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--muted-foreground);
+  font-size: 0.54rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.workspace {
+  position: relative;
+  display: grid;
+  min-height: 0;
+  grid-template-columns: clamp(11rem, 20%, 13rem) minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.assetPanel {
+  z-index: 1;
+  min-width: 0;
+  padding: 1.05rem 0.85rem 0.75rem;
+  border-right: 1px solid var(--border);
+  background: color-mix(in srgb, var(--muted) 72%, var(--card));
+}
+
+.panelHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.panelHeading > span:last-child {
+  color: var(--muted-foreground);
+  font-size: 0.58rem;
+  font-weight: 650;
+}
+
+.panelNote {
+  margin-top: 0.2rem;
+  color: var(--muted-foreground);
+  font-size: 0.58rem;
+}
+
+.assetList {
+  display: grid;
+  gap: 0.42rem;
+  margin-top: 0.8rem;
+}
+
+.assetItem {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.52rem;
+  padding: 0.43rem 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+  border-radius: 0.62rem;
+  background: color-mix(in srgb, var(--card) 84%, transparent);
+  box-shadow: 0 0.2rem 0.65rem -0.5rem color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+.assetIcon {
+  display: grid;
+  width: 1.7rem;
+  flex: 0 0 1.7rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 0.46rem;
+}
+
+.assetIcon svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  stroke-width: 1.8;
+}
+
+.templateIcon {
+  background: color-mix(in srgb, var(--primary) 14%, var(--card));
+  color: var(--primary);
+}
+
+.kitIcon {
+  background: color-mix(in srgb, #9973b7 15%, var(--card));
+  color: color-mix(in srgb, #8659a8 80%, var(--foreground));
+}
+
+.illustrationIcon {
+  background: color-mix(in srgb, #dda86a 18%, var(--card));
+  color: color-mix(in srgb, #a76e31 80%, var(--foreground));
+}
+
+.codeIcon {
+  background: color-mix(in srgb, #78a99d 18%, var(--card));
+  color: color-mix(in srgb, #39786b 80%, var(--foreground));
+}
+
+.assetCopy {
+  display: grid;
+  min-width: 0;
+  gap: 0.08rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.assetCopy > span,
+.assetCopy small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assetCopy small {
+  color: var(--muted-foreground);
+  font-size: 0.52rem;
+  font-weight: 500;
+}
+
+.assetGrip {
+  margin-left: auto;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  letter-spacing: -0.1em;
+}
+
+.panelFooter {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+  color: var(--muted-foreground);
+  font-size: 0.55rem;
+}
+
+.addAsset {
+  display: grid;
+  width: 1.3rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px dashed var(--border);
+  border-radius: 0.4rem;
+  color: var(--primary);
+  font-size: 0.9rem;
+}
+
+.canvasArea {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  place-items: center;
+  overflow: hidden;
+  padding: 1.7rem 1.05rem 0.75rem;
+  background-color: color-mix(in srgb, var(--background) 82%, var(--accent));
+  background-image: radial-gradient(color-mix(in srgb, var(--primary) 18%, transparent) 0.7px, transparent 0.7px);
+  background-size: 0.75rem 0.75rem;
+}
+
+.canvasRuler {
+  position: absolute;
+  top: 0.56rem;
+  right: 1rem;
+  left: 1rem;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted-foreground);
+  font-size: 0.48rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.sitePage {
+  display: grid;
+  width: min(100%, 720px);
+  height: 100%;
+  min-height: 0;
+  grid-template-rows: 13% minmax(0, 1fr) 24%;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--primary) 17%, var(--border));
+  border-radius: 0.8rem;
+  background: var(--card);
+  box-shadow: 0 0.7rem 2rem -1.3rem color-mix(in srgb, var(--primary) 38%, transparent);
+  animation: pageBuild 8s ease-in-out infinite;
+}
+
+.siteNav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 4%;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+
+.siteBrand {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: clamp(0.62rem, 1.1vw, 0.86rem);
+  font-weight: 850;
+  letter-spacing: -0.04em;
+}
+
+.siteBrand i {
+  width: 0.55rem;
+  aspect-ratio: 1;
+  border-radius: 50% 50% 50% 0.15rem;
+  background: var(--primary);
+  transform: rotate(-35deg);
+}
+
+.navLinks {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.45rem, 2vw, 1.4rem);
+  flex: 1;
+}
+
+.navLinks i {
+  width: clamp(1.2rem, 3.2vw, 2.5rem);
+  height: 0.2rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--muted-foreground) 34%, var(--card));
+}
+
+.navLinks i:first-child {
+  background: color-mix(in srgb, var(--primary) 62%, var(--card));
+}
+
+.navButton {
+  padding: 0.38rem 0.7rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: clamp(0.45rem, 0.8vw, 0.62rem);
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.previewHero {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: center;
+  gap: 3%;
+  padding: 3.5% 5%;
+}
+
+.previewCopy {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--primary);
+  font-size: clamp(0.39rem, 0.72vw, 0.55rem);
+  font-weight: 800;
+  letter-spacing: 0.11em;
+}
+
+.eyebrow i {
+  width: 0.34rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.previewCopy h2 {
+  margin-top: 0.45rem;
+  font-size: clamp(1.05rem, 2.6vw, 2rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+
+.heroDescription {
+  max-width: 17rem;
+  margin-top: 0.45rem;
+  color: var(--muted-foreground);
+  font-size: clamp(0.48rem, 0.9vw, 0.69rem);
+  line-height: 1.5;
+}
+
+.heroButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+  padding: 0.44rem 0.75rem;
+  border-radius: 999px;
+  background: var(--strong-surface);
+  color: var(--strong-surface-foreground);
+  font-size: clamp(0.45rem, 0.82vw, 0.62rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.artwork {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 92%;
+  min-height: 0;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--primary) 15%, var(--border));
+  border-radius: 0.65rem;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--accent) 68%, var(--card)), color-mix(in srgb, var(--primary) 9%, var(--card)));
+}
+
+.artGlow {
+  position: absolute;
+  width: 75%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 17%, transparent);
+  filter: blur(1rem);
+}
+
+.artwork svg {
+  position: relative;
+  width: 88%;
+  height: 88%;
+  overflow: visible;
+}
+
+.artTag {
+  position: absolute;
+  right: 5%;
+  bottom: 7%;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  color: var(--foreground);
+  font-size: clamp(0.4rem, 0.75vw, 0.56rem);
+  font-weight: 700;
+  box-shadow: 0 0.3rem 0.8rem -0.5rem color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+.featureRow {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.48rem;
+  padding: 0 3.5% 3%;
+}
+
+.featureCard,
+.codeCard {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 11%, var(--border));
+  border-radius: 0.52rem;
+  background: color-mix(in srgb, var(--card) 94%, var(--accent));
+}
+
+.featureMark {
+  display: grid;
+  width: 1.25rem;
+  flex: 0 0 1.25rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--primary) 13%, var(--card));
+  color: var(--primary);
+  font-size: 0.48rem;
+  font-weight: 800;
+}
+
+.featureCard > span:last-child {
+  display: grid;
+  min-width: 0;
+  gap: 0.12rem;
+}
+
+.featureCard b {
+  overflow: hidden;
+  font-size: clamp(0.44rem, 0.78vw, 0.6rem);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.featureCard small {
+  overflow: hidden;
+  color: var(--muted-foreground);
+  font-size: clamp(0.36rem, 0.65vw, 0.5rem);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.codeCard {
+  display: grid;
+  align-content: center;
+  gap: 0.3rem;
+  border-color: color-mix(in srgb, var(--strong-surface) 70%, var(--border));
+  background: var(--strong-surface);
+  color: var(--strong-surface-foreground);
+}
+
+.codeHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.16rem;
+}
+
+.codeHeader i {
+  width: 0.25rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 86%, white);
+}
+
+.codeHeader small {
+  margin-left: 0.25rem;
+  color: color-mix(in srgb, var(--strong-surface-foreground) 68%, transparent);
+  font-family: var(--font-mono);
+  font-size: clamp(0.35rem, 0.6vw, 0.45rem);
+}
+
+.codeCard code {
+  display: flex;
+  min-width: 0;
+  gap: 0.35rem;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: clamp(0.39rem, 0.72vw, 0.54rem);
+  white-space: nowrap;
+}
+
+.codeNumber {
+  color: color-mix(in srgb, var(--strong-surface-foreground) 38%, transparent);
+}
+
+.typingLine {
+  overflow: hidden;
+  color: color-mix(in srgb, var(--primary) 75%, white);
+  clip-path: inset(0 100% 0 0);
+  animation: typeCode 8s steps(24, end) infinite;
+}
+
+.publishedBadge {
+  position: absolute;
+  z-index: 4;
+  top: 0.48rem;
+  right: 5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.7rem;
+  border: 1px solid color-mix(in srgb, #4a9d77 35%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--card) 95%, transparent);
+  color: color-mix(in srgb, #287853 76%, var(--foreground));
+  font-size: 0.58rem;
+  font-weight: 800;
+  box-shadow: 0 0.4rem 1.2rem -0.5rem color-mix(in srgb, #4a9d77 40%, transparent);
+  opacity: 0;
+  animation: publish 8s ease-in-out infinite;
+}
+
+.publishedBadge svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  stroke-width: 2.6;
+}
+
+.assetFlight {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.46rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+  border-radius: 0.65rem;
+  background: var(--card);
+  box-shadow: 0 0.7rem 1.8rem -0.7rem color-mix(in srgb, var(--primary) 52%, transparent);
+  color: var(--foreground);
+  font-size: 0.62rem;
+  font-weight: 750;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.assetFlight svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--primary);
+}
+
+.templateFlight {
+  top: 28%;
+  left: 11%;
+  animation: flyTemplate 8s cubic-bezier(0.2, 0.75, 0.25, 1) infinite;
+}
+
+.kitFlight {
+  top: 43%;
+  left: 11%;
+  animation: flyKit 8s cubic-bezier(0.2, 0.75, 0.25, 1) infinite;
+}
+
+.illustrationFlight {
+  top: 58%;
+  left: 11%;
+  animation: flyIllustration 8s cubic-bezier(0.2, 0.75, 0.25, 1) infinite;
+}
+
+.codeFlight {
+  top: 73%;
+  left: 11%;
+  animation: flyCode 8s cubic-bezier(0.2, 0.75, 0.25, 1) infinite;
+}
+
+.cursor {
+  position: absolute;
+  z-index: 7;
+  width: 1.4rem;
+  height: 1.55rem;
+  color: var(--strong-surface);
+  filter: drop-shadow(0 0.15rem 0.2rem rgb(30 12 23 / 32%));
+  pointer-events: none;
+}
+
+.cursor svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--primary);
+  stroke: var(--primary-foreground);
+  stroke-width: 1.2;
+}
+
+@keyframes pageBuild {
+  0%,
+  3% {
+    opacity: 0.28;
+    transform: scale(0.985);
+  }
+
+  16% {
+    opacity: 0.68;
+  }
+
+  38% {
+    opacity: 0.84;
+  }
+
+  68%,
+  86% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0.28;
+    transform: scale(0.985);
+  }
+}
+
+@keyframes flyTemplate {
+  0%,
+  3%,
+  25%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+
+  5%,
+  10% {
+    opacity: 1;
+  }
+
+  21% {
+    top: 47%;
+    left: 56%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+}
+
+@keyframes flyKit {
+  0%,
+  24%,
+  51%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+
+  27%,
+  34% {
+    opacity: 1;
+  }
+
+  47% {
+    top: 15%;
+    left: 46%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+}
+
+@keyframes flyIllustration {
+  0%,
+  49%,
+  67%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+
+  52%,
+  59% {
+    opacity: 1;
+  }
+
+  63% {
+    top: 48%;
+    left: 79%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+}
+
+@keyframes flyCode {
+  0%,
+  70%,
+  91%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+
+  73%,
+  81% {
+    opacity: 1;
+  }
+
+  87% {
+    top: 81%;
+    left: 79%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+}
+
+@keyframes typeCode {
+  0%,
+  67% {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  82%,
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes publish {
+  0%,
+  77%,
+  100% {
+    opacity: 0;
+    transform: translateY(0.35rem) scale(0.94);
+  }
+
+  82%,
+  91% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 680px) {
+  .studio {
+    padding: 2rem 0.75rem 2.5rem;
+  }
+
+  .editor {
+    aspect-ratio: 1.06 / 1;
+    grid-template-rows: 2.5rem minmax(0, 1fr);
+    border-radius: 1rem;
+  }
+
+  .titlebar {
+    gap: 0.6rem;
+    padding-inline: 0.7rem;
+  }
+
+  .projectTitle {
+    gap: 0.35rem;
+    font-size: 0.61rem;
+  }
+
+  .draftLabel {
+    font-size: 0.45rem;
+  }
+
+  .assetPanel {
+    display: none;
+  }
+
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .canvasArea {
+    padding: 1.5rem 0.55rem 0.5rem;
+  }
+
+  .canvasRuler {
+    top: 0.42rem;
+    right: 0.65rem;
+    left: 0.65rem;
+    font-size: 0.42rem;
+  }
+
+  .sitePage {
+    grid-template-rows: 14% minmax(0, 1fr) 24%;
+    border-radius: 0.65rem;
+  }
+
+  .navLinks {
+    gap: 0.4rem;
+  }
+
+  .navLinks i {
+    width: 1.1rem;
+    height: 0.16rem;
+  }
+
+  .previewHero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 4% 6%;
+  }
+
+  .previewCopy h2 {
+    margin-top: 0.3rem;
+    font-size: clamp(1.15rem, 6vw, 1.65rem);
+  }
+
+  .heroDescription {
+    max-width: 14rem;
+    margin-top: 0.3rem;
+    font-size: 0.58rem;
+  }
+
+  .heroButton {
+    margin-top: 0.45rem;
+  }
+
+  .artwork {
+    display: none;
+  }
+
+  .featureRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+    padding: 0 3% 3%;
+  }
+
+  .featureCard,
+  .codeCard {
+    gap: 0.3rem;
+    padding: 0.35rem;
+    border-radius: 0.4rem;
+  }
+
+  .secondaryFeature {
+    display: none;
+  }
+
+  .featureMark {
+    width: 1rem;
+    flex-basis: 1rem;
+  }
+
+  .featureCard b {
+    font-size: 0.45rem;
+  }
+
+  .featureCard small {
+    font-size: 0.38rem;
+  }
+
+  .codeCard code {
+    gap: 0.22rem;
+    font-size: 0.42rem;
+  }
+
+  .publishedBadge {
+    top: 0.38rem;
+    right: 4.4rem;
+    gap: 0.25rem;
+    padding: 0.32rem 0.5rem;
+    font-size: 0.5rem;
+  }
+
+  .publishedBadge svg {
+    width: 0.68rem;
+    height: 0.68rem;
+  }
+
+  .assetFlight,
+  .cursor {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assetFlight,
+  .cursor {
+    display: none !important;
+  }
+
+  .sitePage {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+
+  .typingLine {
+    animation: none !important;
+    clip-path: none;
+  }
+
+  .publishedBadge {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}

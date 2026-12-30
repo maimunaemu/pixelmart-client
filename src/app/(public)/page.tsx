@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, Check, Layers3, Palette, Search, Sparkles } from "lucide-react";
-import { AssetStream } from "@/components/home/asset-stream";
+import { BuildStudio } from "@/components/home/build-studio";
 import { ProductCard } from "@/components/products/product-card";
 import { apiJson } from "@/lib/api";
 import {
@@ -145,7 +145,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-        <AssetStream categories={categories} products={[...featured, ...trending, ...recent]} />
+        <BuildStudio />
       </section>
 
       <section className="page-shell py-16 sm:py-20">
