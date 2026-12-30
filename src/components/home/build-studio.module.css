@@ -3,7 +3,8 @@
   isolation: isolate;
   width: 100%;
   overflow: hidden;
-  padding: clamp(2rem, 5vw, 4.25rem) 1rem clamp(2.5rem, 5vw, 4rem);
+  padding: clamp(2.25rem, 5vw, 4rem) 1rem clamp(2.5rem, 5vw, 4rem);
+  color: var(--foreground);
 }
 
 .studio::before,
@@ -17,7 +18,7 @@
 .studio::before {
   inset: -35% -15%;
   background:
-    radial-gradient(48% 55% at 50% 50%, color-mix(in srgb, var(--primary) 19%, transparent), transparent 72%),
+    radial-gradient(48% 55% at 50% 50%, color-mix(in srgb, var(--primary) 22%, transparent), transparent 72%),
     radial-gradient(32% 42% at 18% 65%, color-mix(in srgb, var(--accent) 84%, transparent), transparent 78%);
   filter: blur(1.5rem);
 }
@@ -27,19 +28,72 @@
   background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--background) 28%, transparent));
 }
 
+.studioHeading {
+  margin: 0 auto 0.65rem;
+  color: var(--foreground);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  letter-spacing: -0.04em;
+}
+
+.activityCaption {
+  position: relative;
+  min-height: 1.7rem;
+  margin: 0 auto 0.85rem;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.activityCaption > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.captionTemplate {
+  animation: captionTemplate 12.5s linear infinite;
+}
+
+.captionKit {
+  animation: captionKit 12.5s linear infinite;
+}
+
+.captionIllustration {
+  animation: captionIllustration 12.5s linear infinite;
+}
+
+.captionCode {
+  animation: captionCode 12.5s linear infinite;
+}
+
+.captionAssemble {
+  animation: captionAssemble 12.5s linear infinite;
+}
+
+.captionPublish {
+  animation: captionPublish 12.5s linear infinite;
+}
+
 .editor {
   box-sizing: border-box;
   display: grid;
   width: min(100%, 1100px);
-  aspect-ratio: 2.1 / 1;
-  grid-template-rows: 2.8rem minmax(0, 1fr);
+  aspect-ratio: 1.8 / 1;
+  grid-template-rows: 3.25rem minmax(0, 1fr);
   margin-inline: auto;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--primary) 24%, var(--border));
+  border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border));
   border-radius: 1.25rem;
   background: var(--card);
   box-shadow:
-    0 2.5rem 6rem -3rem color-mix(in srgb, var(--primary) 35%, transparent),
+    0 2.5rem 6rem -3rem color-mix(in srgb, var(--primary) 38%, transparent),
     0 1rem 2rem -1.5rem rgb(20 8 17 / 35%);
   color: var(--foreground);
 }
@@ -52,7 +106,7 @@
   padding: 0 1rem;
   border-bottom: 1px solid var(--border);
   background: color-mix(in srgb, var(--card) 86%, var(--accent));
-  font-size: 0.68rem;
+  font-size: 0.9rem;
 }
 
 .windowControls {
@@ -62,7 +116,7 @@
 }
 
 .windowControls i {
-  width: 0.52rem;
+  width: 0.6rem;
   aspect-ratio: 1;
   border-radius: 50%;
   background: color-mix(in srgb, var(--primary) 40%, var(--border));
@@ -84,7 +138,7 @@
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.6rem;
   overflow: hidden;
   font-weight: 750;
   white-space: nowrap;
@@ -105,23 +159,23 @@
   flex: 0 0 auto;
   margin-left: auto;
   color: var(--muted-foreground);
-  font-size: 0.54rem;
+  font-size: 0.875rem;
   font-weight: 750;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.05em;
 }
 
 .workspace {
   position: relative;
   display: grid;
   min-height: 0;
-  grid-template-columns: clamp(11rem, 20%, 13rem) minmax(0, 1fr);
+  grid-template-columns: clamp(14rem, 23%, 16rem) minmax(0, 1fr);
   overflow: hidden;
 }
 
 .assetPanel {
   z-index: 1;
   min-width: 0;
-  padding: 1.05rem 0.85rem 0.75rem;
+  padding: 1rem 0.85rem;
   border-right: 1px solid var(--border);
   background: color-mix(in srgb, var(--muted) 72%, var(--card));
 }
@@ -130,52 +184,47 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.74rem;
+  font-size: 0.9rem;
   font-weight: 800;
 }
 
 .panelHeading > span:last-child {
   color: var(--muted-foreground);
-  font-size: 0.58rem;
+  font-size: 0.875rem;
   font-weight: 650;
-}
-
-.panelNote {
-  margin-top: 0.2rem;
-  color: var(--muted-foreground);
-  font-size: 0.58rem;
 }
 
 .assetList {
   display: grid;
-  gap: 0.42rem;
-  margin-top: 0.8rem;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
 }
 
 .assetItem {
   display: flex;
   min-width: 0;
+  min-height: 3.1rem;
   align-items: center;
-  gap: 0.52rem;
-  padding: 0.43rem 0.45rem;
+  gap: 0.65rem;
+  padding: 0.45rem 0.55rem;
   border: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
-  border-radius: 0.62rem;
-  background: color-mix(in srgb, var(--card) 84%, transparent);
+  border-radius: 0.7rem;
+  background: color-mix(in srgb, var(--card) 92%, transparent);
   box-shadow: 0 0.2rem 0.65rem -0.5rem color-mix(in srgb, var(--primary) 30%, transparent);
 }
 
 .assetIcon {
   display: grid;
-  width: 1.7rem;
-  flex: 0 0 1.7rem;
+  width: 2rem;
+  flex: 0 0 2rem;
   aspect-ratio: 1;
   place-items: center;
-  border-radius: 0.46rem;
+  border-radius: 0.5rem;
 }
 
 .assetIcon svg {
-  width: 0.9rem;
-  height: 0.9rem;
+  width: 1.1rem;
+  height: 1.1rem;
   stroke-width: 1.8;
 }
 
@@ -185,66 +234,34 @@
 }
 
 .kitIcon {
-  background: color-mix(in srgb, #9973b7 15%, var(--card));
+  background: color-mix(in srgb, #9973b7 18%, var(--card));
   color: color-mix(in srgb, #8659a8 80%, var(--foreground));
 }
 
 .illustrationIcon {
-  background: color-mix(in srgb, #dda86a 18%, var(--card));
+  background: color-mix(in srgb, #dda86a 20%, var(--card));
   color: color-mix(in srgb, #a76e31 80%, var(--foreground));
 }
 
 .codeIcon {
-  background: color-mix(in srgb, #78a99d 18%, var(--card));
+  background: color-mix(in srgb, #78a99d 20%, var(--card));
   color: color-mix(in srgb, #39786b 80%, var(--foreground));
 }
 
-.assetCopy {
-  display: grid;
+.assetName {
   min-width: 0;
-  gap: 0.08rem;
-  font-size: 0.62rem;
-  font-weight: 700;
-}
-
-.assetCopy > span,
-.assetCopy small {
   overflow: hidden;
+  font-size: 0.9rem;
+  font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.assetCopy small {
-  color: var(--muted-foreground);
-  font-size: 0.52rem;
-  font-weight: 500;
 }
 
 .assetGrip {
   margin-left: auto;
   color: var(--muted-foreground);
-  font-size: 0.75rem;
+  font-size: 1rem;
   letter-spacing: -0.1em;
-}
-
-.panelFooter {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-top: 0.8rem;
-  color: var(--muted-foreground);
-  font-size: 0.55rem;
-}
-
-.addAsset {
-  display: grid;
-  width: 1.3rem;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px dashed var(--border);
-  border-radius: 0.4rem;
-  color: var(--primary);
-  font-size: 0.9rem;
 }
 
 .canvasArea {
@@ -254,7 +271,7 @@
   min-height: 0;
   place-items: center;
   overflow: hidden;
-  padding: 1.7rem 1.05rem 0.75rem;
+  padding: 2.8rem 1.1rem 0.85rem;
   background-color: color-mix(in srgb, var(--background) 82%, var(--accent));
   background-image: radial-gradient(color-mix(in srgb, var(--primary) 18%, transparent) 0.7px, transparent 0.7px);
   background-size: 0.75rem 0.75rem;
@@ -262,29 +279,29 @@
 
 .canvasRuler {
   position: absolute;
-  top: 0.56rem;
-  right: 1rem;
-  left: 1rem;
+  top: 0.65rem;
+  right: 1.1rem;
+  left: 1.1rem;
   display: flex;
   justify-content: space-between;
   color: var(--muted-foreground);
-  font-size: 0.48rem;
+  font-size: 0.875rem;
   font-weight: 750;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
 }
 
 .sitePage {
   display: grid;
-  width: min(100%, 720px);
+  width: min(100%, 800px);
   height: 100%;
   min-height: 0;
-  grid-template-rows: 13% minmax(0, 1fr) 24%;
+  grid-template-rows: 3.25rem minmax(0, 1fr) 6.8rem 5.2rem;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--primary) 17%, var(--border));
-  border-radius: 0.8rem;
+  border-radius: 0.9rem;
   background: var(--card);
   box-shadow: 0 0.7rem 2rem -1.3rem color-mix(in srgb, var(--primary) 38%, transparent);
-  animation: pageBuild 8s ease-in-out infinite;
+  animation: pageBuild 12.5s ease-in-out infinite;
 }
 
 .siteNav {
@@ -292,21 +309,22 @@
   min-width: 0;
   align-items: center;
   gap: 1rem;
-  padding: 0 4%;
+  padding: 0 1.2rem;
   border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
 }
 
 .siteBrand {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
-  gap: 0.35rem;
-  font-size: clamp(0.62rem, 1.1vw, 0.86rem);
+  gap: 0.45rem;
+  font-size: 1rem;
   font-weight: 850;
   letter-spacing: -0.04em;
 }
 
 .siteBrand i {
-  width: 0.55rem;
+  width: 0.7rem;
   aspect-ratio: 1;
   border-radius: 50% 50% 50% 0.15rem;
   background: var(--primary);
@@ -315,28 +333,20 @@
 
 .navLinks {
   display: flex;
-  justify-content: center;
-  gap: clamp(0.45rem, 2vw, 1.4rem);
   flex: 1;
-}
-
-.navLinks i {
-  width: clamp(1.2rem, 3.2vw, 2.5rem);
-  height: 0.2rem;
-  border-radius: 1rem;
-  background: color-mix(in srgb, var(--muted-foreground) 34%, var(--card));
-}
-
-.navLinks i:first-child {
-  background: color-mix(in srgb, var(--primary) 62%, var(--card));
+  justify-content: center;
+  gap: clamp(0.7rem, 2vw, 1.8rem);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 650;
 }
 
 .navButton {
-  padding: 0.38rem 0.7rem;
+  padding: 0.5rem 0.9rem;
   border-radius: 999px;
   background: var(--primary);
   color: var(--primary-foreground);
-  font-size: clamp(0.45rem, 0.8vw, 0.62rem);
+  font-size: 0.875rem;
   font-weight: 750;
   white-space: nowrap;
 }
@@ -347,7 +357,7 @@
   grid-template-columns: 1.08fr 0.92fr;
   align-items: center;
   gap: 3%;
-  padding: 3.5% 5%;
+  padding: 1.1rem 1.4rem;
 }
 
 .previewCopy {
@@ -355,48 +365,38 @@
 }
 
 .eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
   color: var(--primary);
-  font-size: clamp(0.39rem, 0.72vw, 0.55rem);
+  font-size: 0.875rem;
   font-weight: 800;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.08em;
 }
 
-.eyebrow i {
-  width: 0.34rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--primary);
-}
-
-.previewCopy h2 {
+.previewCopy h3 {
   margin-top: 0.45rem;
-  font-size: clamp(1.05rem, 2.6vw, 2rem);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
   font-weight: 800;
-  line-height: 1.04;
+  line-height: 1.06;
   letter-spacing: -0.055em;
 }
 
 .heroDescription {
-  max-width: 17rem;
-  margin-top: 0.45rem;
+  max-width: 20rem;
+  margin-top: 0.5rem;
   color: var(--muted-foreground);
-  font-size: clamp(0.48rem, 0.9vw, 0.69rem);
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
 .heroButton {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  margin-top: 0.7rem;
-  padding: 0.44rem 0.75rem;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.9rem;
   border-radius: 999px;
   background: var(--strong-surface);
   color: var(--strong-surface-foreground);
-  font-size: clamp(0.45rem, 0.82vw, 0.62rem);
+  font-size: 0.875rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -410,37 +410,78 @@
   place-items: center;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--primary) 15%, var(--border));
-  border-radius: 0.65rem;
+  border-radius: 0.75rem;
   background:
     linear-gradient(145deg, color-mix(in srgb, var(--accent) 68%, var(--card)), color-mix(in srgb, var(--primary) 9%, var(--card)));
 }
 
-.artGlow {
-  position: absolute;
-  width: 75%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--primary) 17%, transparent);
-  filter: blur(1rem);
-}
-
 .artwork svg {
   position: relative;
-  width: 88%;
+  width: min(88%, 18rem);
   height: 88%;
-  overflow: visible;
+}
+
+.stem {
+  fill: none;
+  stroke: #407c67;
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.leaf {
+  fill: color-mix(in srgb, #74ad8b 75%, var(--card));
+  stroke: #407c67;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.vase {
+  fill: color-mix(in srgb, var(--primary) 25%, var(--card));
+  stroke: var(--primary);
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.vaseLine {
+  stroke: var(--primary);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.flowerOne ellipse,
+.flowerTwo ellipse,
+.flowerThree ellipse {
+  fill: color-mix(in srgb, var(--primary) 75%, white);
+  stroke: color-mix(in srgb, var(--primary) 82%, var(--foreground));
+  stroke-width: 1.5;
+}
+
+.flowerOne circle,
+.flowerTwo circle,
+.flowerThree circle {
+  fill: #e3b454;
+  stroke: color-mix(in srgb, #9e6d21 55%, var(--foreground));
+  stroke-width: 1.5;
+}
+
+.flowerTwo ellipse {
+  fill: color-mix(in srgb, #d7a8e8 68%, var(--card));
+}
+
+.flowerThree ellipse {
+  fill: color-mix(in srgb, #f3bb91 74%, var(--card));
 }
 
 .artTag {
   position: absolute;
-  right: 5%;
-  bottom: 7%;
-  padding: 0.35rem 0.55rem;
+  right: 0.75rem;
+  bottom: 0.65rem;
+  padding: 0.4rem 0.65rem;
   border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border));
   border-radius: 999px;
-  background: color-mix(in srgb, var(--card) 92%, transparent);
+  background: var(--card);
   color: var(--foreground);
-  font-size: clamp(0.4rem, 0.75vw, 0.56rem);
+  font-size: 0.875rem;
   font-weight: 700;
   box-shadow: 0 0.3rem 0.8rem -0.5rem color-mix(in srgb, var(--primary) 45%, transparent);
 }
@@ -449,44 +490,59 @@
   display: grid;
   min-width: 0;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.48rem;
-  padding: 0 3.5% 3%;
+  gap: 0.6rem;
+  padding: 0.55rem 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+  background: color-mix(in srgb, var(--accent) 18%, var(--card));
 }
 
-.featureCard,
-.codeCard {
+.featureCard {
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 0.55rem;
-  border: 1px solid color-mix(in srgb, var(--primary) 11%, var(--border));
-  border-radius: 0.52rem;
-  background: color-mix(in srgb, var(--card) 94%, var(--accent));
+  gap: 0.65rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 13%, var(--border));
+  border-radius: 0.65rem;
+  background: var(--card);
 }
 
 .featureMark {
   display: grid;
-  width: 1.25rem;
-  flex: 0 0 1.25rem;
+  width: 2rem;
+  flex: 0 0 2rem;
   aspect-ratio: 1;
   place-items: center;
-  border-radius: 0.4rem;
-  background: color-mix(in srgb, var(--primary) 13%, var(--card));
-  color: var(--primary);
-  font-size: 0.48rem;
+  border-radius: 0.55rem;
+  font-size: 0.875rem;
   font-weight: 800;
 }
 
-.featureCard > span:last-child {
+.markPink {
+  background: color-mix(in srgb, var(--primary) 15%, var(--card));
+  color: var(--primary);
+}
+
+.markLilac {
+  background: color-mix(in srgb, #9973b7 18%, var(--card));
+  color: color-mix(in srgb, #704a91 72%, var(--foreground));
+}
+
+.markGreen {
+  background: color-mix(in srgb, #78a99d 20%, var(--card));
+  color: color-mix(in srgb, #39786b 80%, var(--foreground));
+}
+
+.featureCopy {
   display: grid;
   min-width: 0;
-  gap: 0.12rem;
+  gap: 0.2rem;
 }
 
 .featureCard b {
   overflow: hidden;
-  font-size: clamp(0.44rem, 0.78vw, 0.6rem);
+  font-size: 0.875rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -494,7 +550,7 @@
 .featureCard small {
   overflow: hidden;
   color: var(--muted-foreground);
-  font-size: clamp(0.36rem, 0.65vw, 0.5rem);
+  font-size: 0.875rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -502,76 +558,79 @@
 .codeCard {
   display: grid;
   align-content: center;
-  gap: 0.3rem;
-  border-color: color-mix(in srgb, var(--strong-surface) 70%, var(--border));
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.4rem 1rem;
   background: var(--strong-surface);
   color: var(--strong-surface-foreground);
+  font-size: 0.875rem;
 }
 
 .codeHeader {
   display: flex;
   align-items: center;
-  gap: 0.16rem;
+  gap: 0.2rem;
 }
 
 .codeHeader i {
-  width: 0.25rem;
+  width: 0.45rem;
   aspect-ratio: 1;
   border-radius: 50%;
   background: color-mix(in srgb, var(--primary) 86%, white);
 }
 
-.codeHeader small {
-  margin-left: 0.25rem;
-  color: color-mix(in srgb, var(--strong-surface-foreground) 68%, transparent);
+.codeHeader b {
+  margin-left: 0.4rem;
+  color: color-mix(in srgb, var(--strong-surface-foreground) 78%, transparent);
   font-family: var(--font-mono);
-  font-size: clamp(0.35rem, 0.6vw, 0.45rem);
+  font-size: 0.875rem;
 }
 
 .codeCard code {
   display: flex;
   min-width: 0;
-  gap: 0.35rem;
+  gap: 0.55rem;
   overflow: hidden;
   font-family: var(--font-mono);
-  font-size: clamp(0.39rem, 0.72vw, 0.54rem);
+  font-size: 0.875rem;
+  line-height: 1.4;
   white-space: nowrap;
 }
 
-.codeNumber {
-  color: color-mix(in srgb, var(--strong-surface-foreground) 38%, transparent);
+.codeCard code > span:first-child {
+  color: color-mix(in srgb, var(--strong-surface-foreground) 55%, transparent);
 }
 
 .typingLine {
   overflow: hidden;
-  color: color-mix(in srgb, var(--primary) 75%, white);
+  color: color-mix(in srgb, var(--primary) 72%, white);
   clip-path: inset(0 100% 0 0);
-  animation: typeCode 8s steps(24, end) infinite;
+  animation: typeCode 12.5s steps(24, end) infinite;
 }
 
 .publishedBadge {
   position: absolute;
   z-index: 4;
-  top: 0.48rem;
+  top: 0.45rem;
   right: 5rem;
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.42rem 0.7rem;
-  border: 1px solid color-mix(in srgb, #4a9d77 35%, var(--border));
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid color-mix(in srgb, #4a9d77 45%, var(--border));
   border-radius: 999px;
-  background: color-mix(in srgb, var(--card) 95%, transparent);
+  background: var(--card);
   color: color-mix(in srgb, #287853 76%, var(--foreground));
-  font-size: 0.58rem;
+  font-size: 0.875rem;
   font-weight: 800;
   box-shadow: 0 0.4rem 1.2rem -0.5rem color-mix(in srgb, #4a9d77 40%, transparent);
   opacity: 0;
-  animation: publish 8s ease-in-out infinite;
+  animation: publish 12.5s ease-in-out infinite;
 }
 
 .publishedBadge svg {
-  width: 0.8rem;
-  height: 0.8rem;
+  width: 1rem;
+  height: 1rem;
   stroke-width: 2.6;
 }
 
@@ -580,54 +639,54 @@
   z-index: 5;
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.46rem 0.65rem;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
   border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
-  border-radius: 0.65rem;
+  border-radius: 0.7rem;
   background: var(--card);
   box-shadow: 0 0.7rem 1.8rem -0.7rem color-mix(in srgb, var(--primary) 52%, transparent);
   color: var(--foreground);
-  font-size: 0.62rem;
+  font-size: 0.875rem;
   font-weight: 750;
   pointer-events: none;
   opacity: 0;
 }
 
 .assetFlight svg {
-  width: 0.95rem;
-  height: 0.95rem;
+  width: 1.15rem;
+  height: 1.15rem;
   color: var(--primary);
 }
 
 .templateFlight {
-  top: 28%;
+  top: 29%;
   left: 11%;
-  animation: flyTemplate 8s cubic-bezier(0.2, 0.75, 0.25, 1) infinite;
+  animation: flyTemplate 12.5s cubic-bezier(0.2, 0.75, 0.25, 1) infinite;
 }
 
 .kitFlight {
-  top: 43%;
+  top: 45%;
   left: 11%;
-  animation: flyKit 8s cubic-bezier(0.2, 0.75, 0.25, 1) infinite;
+  animation: flyKit 12.5s cubic-bezier(0.2, 0.75, 0.25, 1) infinite;
 }
 
 .illustrationFlight {
-  top: 58%;
+  top: 61%;
   left: 11%;
-  animation: flyIllustration 8s cubic-bezier(0.2, 0.75, 0.25, 1) infinite;
+  animation: flyIllustration 12.5s cubic-bezier(0.2, 0.75, 0.25, 1) infinite;
 }
 
 .codeFlight {
-  top: 73%;
+  top: 77%;
   left: 11%;
-  animation: flyCode 8s cubic-bezier(0.2, 0.75, 0.25, 1) infinite;
+  animation: flyCode 12.5s cubic-bezier(0.2, 0.75, 0.25, 1) infinite;
 }
 
 .cursor {
   position: absolute;
   z-index: 7;
-  width: 1.4rem;
-  height: 1.55rem;
+  width: 1.5rem;
+  height: 1.65rem;
   color: var(--strong-surface);
   filter: drop-shadow(0 0.15rem 0.2rem rgb(30 12 23 / 32%));
   pointer-events: none;
@@ -641,128 +700,182 @@
   stroke-width: 1.2;
 }
 
+.steps {
+  display: grid;
+  width: min(100%, 780px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--card) 76%, transparent);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.steps li > span {
+  display: grid;
+  width: 1.5rem;
+  flex: 0 0 1.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.stepPick {
+  animation: stepPick 12.5s linear infinite;
+}
+
+.stepAssemble {
+  animation: stepAssemble 12.5s linear infinite;
+}
+
+.stepPublish {
+  animation: stepPublish 12.5s linear infinite;
+}
+
 @keyframes pageBuild {
   0%,
-  3% {
-    opacity: 0.28;
+  2% {
+    opacity: 0.3;
     transform: scale(0.985);
   }
 
-  16% {
-    opacity: 0.68;
+  20% {
+    opacity: 0.58;
   }
 
-  38% {
-    opacity: 0.84;
+  42% {
+    opacity: 0.72;
   }
 
-  68%,
-  86% {
+  60% {
+    opacity: 0.88;
+  }
+
+  72%,
+  96% {
     opacity: 1;
     transform: scale(1);
   }
 
   100% {
-    opacity: 0.28;
+    opacity: 0.3;
     transform: scale(0.985);
   }
 }
 
 @keyframes flyTemplate {
   0%,
-  3%,
-  25%,
+  2%,
+  10%,
   100% {
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.82);
   }
 
-  5%,
-  10% {
+  3%,
+  6% {
     opacity: 1;
   }
 
-  21% {
-    top: 47%;
+  9% {
+    top: 45%;
     left: 56%;
     opacity: 1;
-    transform: translate(-50%, -50%) scale(0.9);
+    transform: translate(-50%, -50%) scale(0.94);
   }
 }
 
 @keyframes flyKit {
   0%,
-  24%,
-  51%,
+  10%,
+  20%,
   100% {
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.82);
   }
 
-  27%,
-  34% {
+  12%,
+  16% {
     opacity: 1;
   }
 
-  47% {
-    top: 15%;
+  19% {
+    top: 16%;
     left: 46%;
     opacity: 1;
-    transform: translate(-50%, -50%) scale(0.9);
+    transform: translate(-50%, -50%) scale(0.94);
   }
 }
 
 @keyframes flyIllustration {
   0%,
-  49%,
-  67%,
+  20%,
+  30%,
   100% {
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.82);
   }
 
-  52%,
-  59% {
+  22%,
+  26% {
     opacity: 1;
   }
 
-  63% {
-    top: 48%;
+  29% {
+    top: 44%;
     left: 79%;
     opacity: 1;
-    transform: translate(-50%, -50%) scale(0.9);
+    transform: translate(-50%, -50%) scale(0.94);
   }
 }
 
 @keyframes flyCode {
   0%,
-  70%,
-  91%,
+  30%,
+  41%,
   100% {
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.82);
   }
 
-  73%,
-  81% {
+  32%,
+  37% {
     opacity: 1;
   }
 
-  87% {
-    top: 81%;
-    left: 79%;
+  40% {
+    top: 91%;
+    left: 78%;
     opacity: 1;
-    transform: translate(-50%, -50%) scale(0.9);
+    transform: translate(-50%, -50%) scale(0.94);
   }
 }
 
 @keyframes typeCode {
   0%,
-  67% {
+  55% {
     clip-path: inset(0 100% 0 0);
   }
 
-  82%,
+  70%,
   100% {
     clip-path: inset(0 0 0 0);
   }
@@ -770,152 +883,468 @@
 
 @keyframes publish {
   0%,
-  77%,
+  71%,
   100% {
     opacity: 0;
     transform: translateY(0.35rem) scale(0.94);
   }
 
-  82%,
-  91% {
+  74%,
+  96% {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
 }
 
-@media (max-width: 680px) {
+@keyframes captionTemplate {
+  0%,
+  9% {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  10%,
+  100% {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+@keyframes captionKit {
+  0%,
+  9%,
+  10%,
+  19%,
+  100% {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  11%,
+  18% {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+@keyframes captionIllustration {
+  0%,
+  19%,
+  20%,
+  29%,
+  100% {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  21%,
+  28% {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+@keyframes captionCode {
+  0%,
+  29%,
+  30%,
+  40%,
+  100% {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  31%,
+  39% {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+@keyframes captionAssemble {
+  0%,
+  39%,
+  40%,
+  71%,
+  100% {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  41%,
+  70% {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+@keyframes captionPublish {
+  0%,
+  71%,
+  100% {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  74%,
+  96% {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+@keyframes stepPick {
+  0%,
+  39% {
+    border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+    background: color-mix(in srgb, var(--primary) 12%, var(--card));
+    color: var(--foreground);
+  }
+
+  40%,
+  100% {
+    border-color: var(--border);
+    background: color-mix(in srgb, var(--card) 76%, transparent);
+    color: var(--muted-foreground);
+  }
+}
+
+@keyframes stepAssemble {
+  0%,
+  39%,
+  72%,
+  100% {
+    border-color: var(--border);
+    background: color-mix(in srgb, var(--card) 76%, transparent);
+    color: var(--muted-foreground);
+  }
+
+  40%,
+  71% {
+    border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+    background: color-mix(in srgb, var(--primary) 12%, var(--card));
+    color: var(--foreground);
+  }
+}
+
+@keyframes stepPublish {
+  0%,
+  71%,
+  100% {
+    border-color: var(--border);
+    background: color-mix(in srgb, var(--card) 76%, transparent);
+    color: var(--muted-foreground);
+  }
+
+  72%,
+  99% {
+    border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+    background: color-mix(in srgb, var(--primary) 12%, var(--card));
+    color: var(--foreground);
+  }
+}
+
+@media (max-width: 720px) {
   .studio {
     padding: 2rem 0.75rem 2.5rem;
   }
 
+  .studioHeading {
+    max-width: 26rem;
+    font-size: 1.55rem;
+  }
+
   .editor {
-    aspect-ratio: 1.06 / 1;
-    grid-template-rows: 2.5rem minmax(0, 1fr);
+    aspect-ratio: auto;
+    grid-template-rows: 3.25rem auto;
     border-radius: 1rem;
   }
 
   .titlebar {
-    gap: 0.6rem;
-    padding-inline: 0.7rem;
+    gap: 0.65rem;
+    padding-inline: 0.75rem;
   }
 
   .projectTitle {
-    gap: 0.35rem;
-    font-size: 0.61rem;
+    gap: 0.4rem;
+    font-size: 0.875rem;
   }
 
   .draftLabel {
-    font-size: 0.45rem;
-  }
-
-  .assetPanel {
-    display: none;
+    font-size: 0.875rem;
   }
 
   .workspace {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    overflow: visible;
+  }
+
+  .assetPanel {
+    padding: 0.8rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .assetList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+  }
+
+  .assetItem {
+    min-height: 3.1rem;
+    gap: 0.45rem;
+    padding: 0.4rem 0.5rem;
+  }
+
+  .assetName {
+    font-size: 0.875rem;
+  }
+
+  .assetGrip {
+    display: none;
   }
 
   .canvasArea {
-    padding: 1.5rem 0.55rem 0.5rem;
+    display: block;
+    min-height: 0;
+    overflow: hidden;
+    padding: 2.8rem 0.75rem 0.75rem;
   }
 
   .canvasRuler {
-    top: 0.42rem;
-    right: 0.65rem;
-    left: 0.65rem;
-    font-size: 0.42rem;
+    top: 0.6rem;
+    right: 0.85rem;
+    left: 0.85rem;
+    font-size: 0.875rem;
   }
 
   .sitePage {
-    grid-template-rows: 14% minmax(0, 1fr) 24%;
-    border-radius: 0.65rem;
+    width: 100%;
+    height: auto;
+    grid-template-rows: 3.5rem auto auto 7.5rem;
+    border-radius: 0.75rem;
+  }
+
+  .siteNav {
+    gap: 0.45rem;
+    padding-inline: 0.65rem;
+  }
+
+  .siteBrand {
+    gap: 0.3rem;
+    font-size: 0.875rem;
   }
 
   .navLinks {
-    gap: 0.4rem;
+    gap: clamp(0.35rem, 2.5vw, 0.75rem);
+    font-size: 0.875rem;
   }
 
-  .navLinks i {
-    width: 1.1rem;
-    height: 0.16rem;
+  .navButton {
+    padding: 0.42rem 0.55rem;
+    font-size: 0.875rem;
   }
 
   .previewHero {
     grid-template-columns: minmax(0, 1fr);
-    padding: 4% 6%;
+    gap: 1rem;
+    padding: 1.2rem;
   }
 
-  .previewCopy h2 {
-    margin-top: 0.3rem;
-    font-size: clamp(1.15rem, 6vw, 1.65rem);
+  .previewCopy h3 {
+    font-size: clamp(1.65rem, 7vw, 2.1rem);
+  }
+
+  .heroDescription,
+  .eyebrow,
+  .heroButton,
+  .artTag {
+    font-size: 0.875rem;
   }
 
   .heroDescription {
-    max-width: 14rem;
-    margin-top: 0.3rem;
-    font-size: 0.58rem;
-  }
-
-  .heroButton {
-    margin-top: 0.45rem;
+    max-width: 20rem;
   }
 
   .artwork {
-    display: none;
+    height: 14rem;
   }
 
   .featureRow {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.35rem;
-    padding: 0 3% 3%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
+    padding: 0.75rem;
   }
 
-  .featureCard,
-  .codeCard {
-    gap: 0.3rem;
-    padding: 0.35rem;
-    border-radius: 0.4rem;
+  .featureCard {
+    min-height: 4.25rem;
   }
 
-  .secondaryFeature {
-    display: none;
-  }
-
-  .featureMark {
-    width: 1rem;
-    flex-basis: 1rem;
-  }
-
-  .featureCard b {
-    font-size: 0.45rem;
-  }
-
+  .featureCard b,
   .featureCard small {
-    font-size: 0.38rem;
+    font-size: 0.875rem;
   }
 
-  .codeCard code {
-    gap: 0.22rem;
-    font-size: 0.42rem;
+  .codeCard {
+    min-height: 7.5rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .codeCard code,
+  .codeHeader b {
+    font-size: 0.875rem;
   }
 
   .publishedBadge {
-    top: 0.38rem;
-    right: 4.4rem;
-    gap: 0.25rem;
-    padding: 0.32rem 0.5rem;
-    font-size: 0.5rem;
+    top: 0.45rem;
+    right: 4.9rem;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.875rem;
   }
 
   .publishedBadge svg {
-    width: 0.68rem;
-    height: 0.68rem;
+    width: 1rem;
+    height: 1rem;
   }
 
-  .assetFlight,
+  .steps {
+    gap: 0.45rem;
+    margin-top: 0.8rem;
+  }
+
+  .steps li {
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.6rem 0.25rem;
+    font-size: 0.875rem;
+  }
+
+  .steps li > span {
+    width: 1.5rem;
+  }
+
+  .templateFlight {
+    top: 8%;
+    left: 25%;
+    animation-name: flyTemplateMobile;
+  }
+
+  .kitFlight {
+    top: 8%;
+    left: 75%;
+    animation-name: flyKitMobile;
+  }
+
+  .illustrationFlight {
+    top: 14%;
+    left: 25%;
+    animation-name: flyIllustrationMobile;
+  }
+
+  .codeFlight {
+    top: 14%;
+    left: 75%;
+    animation-name: flyCodeMobile;
+  }
+
   .cursor {
     display: none;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 1000px) {
+  .editor {
+    aspect-ratio: 1.3 / 1;
+  }
+}
+
+@keyframes flyTemplateMobile {
+  0%,
+  2%,
+  10%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+
+  3%,
+  6% {
+    opacity: 1;
+  }
+
+  9% {
+    top: 42%;
+    left: 52%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+}
+
+@keyframes flyKitMobile {
+  0%,
+  10%,
+  20%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+
+  12%,
+  16% {
+    opacity: 1;
+  }
+
+  19% {
+    top: 37%;
+    left: 48%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+}
+
+@keyframes flyIllustrationMobile {
+  0%,
+  20%,
+  30%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+
+  22%,
+  26% {
+    opacity: 1;
+  }
+
+  29% {
+    top: 64%;
+    left: 75%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+}
+
+@keyframes flyCodeMobile {
+  0%,
+  30%,
+  41%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+
+  32%,
+  37% {
+    opacity: 1;
+  }
+
+  40% {
+    top: 91%;
+    left: 70%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.94);
   }
 }
 
@@ -925,20 +1354,48 @@
     display: none !important;
   }
 
-  .sitePage {
+  .sitePage,
+  .typingLine,
+  .publishedBadge,
+  .activityCaption > span,
+  .steps li {
     animation: none !important;
+  }
+
+  .sitePage {
     opacity: 1;
     transform: none;
   }
 
   .typingLine {
-    animation: none !important;
     clip-path: none;
   }
 
   .publishedBadge {
-    animation: none !important;
     opacity: 1;
     transform: none;
+  }
+
+  .activityCaption > span {
+    position: static;
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .activityCaption .captionPublish {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .steps li {
+    border-color: var(--border);
+    background: color-mix(in srgb, var(--card) 76%, transparent);
+    color: var(--muted-foreground);
+  }
+
+  .steps .stepPublish {
+    border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+    background: color-mix(in srgb, var(--primary) 12%, var(--card));
+    color: var(--foreground);
   }
 }

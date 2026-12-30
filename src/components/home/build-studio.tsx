@@ -12,17 +12,29 @@ import { motion, useReducedMotion } from "motion/react";
 import styles from "./build-studio.module.css";
 
 const assets = [
-  { name: "Template", detail: "Soft landing", Icon: PanelsTopLeft, iconStyle: styles.templateIcon },
-  { name: "UI kit", detail: "Rose system", Icon: Layers3, iconStyle: styles.kitIcon },
-  { name: "Illustration", detail: "Bloom study", Icon: Shapes, iconStyle: styles.illustrationIcon },
-  { name: "Code block", detail: "Hero section", Icon: Code2, iconStyle: styles.codeIcon },
+  { name: "Website template", Icon: PanelsTopLeft, iconStyle: styles.templateIcon },
+  { name: "UI kit", Icon: Layers3, iconStyle: styles.kitIcon },
+  { name: "Illustration", Icon: Shapes, iconStyle: styles.illustrationIcon },
+  { name: "Source code", Icon: Code2, iconStyle: styles.codeIcon },
 ];
 
 export function BuildStudio() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className={styles.studio} aria-label="Build Studio preview">
+    <section className={styles.studio} aria-labelledby="build-studio-heading">
+      <h2 className={styles.studioHeading} id="build-studio-heading">
+        Buy the pieces. Build your project.
+      </h2>
+      <p className={styles.activityCaption} aria-live="off">
+        <span className={styles.captionTemplate}>Adding website template</span>
+        <span className={styles.captionKit}>Adding UI kit</span>
+        <span className={styles.captionIllustration}>Adding illustration</span>
+        <span className={styles.captionCode}>Adding source code</span>
+        <span className={styles.captionAssemble}>Assembling your page</span>
+        <span className={styles.captionPublish}>Published — ready to share</span>
+      </p>
+
       <div className={styles.editor}>
         <header className={styles.titlebar}>
           <div className={styles.windowControls} aria-hidden="true">
@@ -39,103 +51,105 @@ export function BuildStudio() {
         </header>
 
         <div className={styles.workspace}>
-          <aside className={styles.assetPanel} aria-label="Asset panel">
+          <aside className={styles.assetPanel} aria-label="Project assets">
             <div className={styles.panelHeading}>
-              <span>Assets</span>
+              <span>Project assets</span>
               <span>04</span>
             </div>
-            <p className={styles.panelNote}>Your starter kit</p>
             <div className={styles.assetList}>
-              {assets.map(({ name, detail, Icon, iconStyle }) => (
+              {assets.map(({ name, Icon, iconStyle }) => (
                 <div className={styles.assetItem} key={name}>
                   <span className={`${styles.assetIcon} ${iconStyle}`}>
                     <Icon aria-hidden="true" />
                   </span>
-                  <span className={styles.assetCopy}>
-                    <span>{name}</span>
-                    <small>{detail}</small>
-                  </span>
+                  <span className={styles.assetName}>{name}</span>
                   <span className={styles.assetGrip} aria-hidden="true">···</span>
                 </div>
               ))}
-            </div>
-            <div className={styles.panelFooter}>
-              <span className={styles.addAsset}>+</span>
-              Add from library
             </div>
           </aside>
 
           <div className={styles.canvasArea}>
             <div className={styles.canvasRuler} aria-hidden="true">
-              <span>DESKTOP · 1440</span>
+              <span>WEBSITE PREVIEW</span>
               <span>100%</span>
             </div>
-            <div className={styles.sitePage}>
+            <section className={styles.sitePage} aria-label="Completed landing page preview">
               <header className={styles.siteNav}>
                 <span className={styles.siteBrand}>
                   <i aria-hidden="true" />
                   flora
                 </span>
-                <span className={styles.navLinks} aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                </span>
-                <span className={styles.navButton}>Get started</span>
+                <nav className={styles.navLinks} aria-label="Preview website navigation">
+                  <span>Work</span>
+                  <span>Studio</span>
+                  <span>About</span>
+                </nav>
+                <span className={styles.navButton}>Contact</span>
               </header>
 
-              <main className={styles.previewHero}>
+              <div className={styles.previewHero}>
                 <div className={styles.previewCopy}>
-                  <p className={styles.eyebrow}>
-                    <i aria-hidden="true" />
-                    GROW AT YOUR OWN PACE
-                  </p>
-                  <h2>Make room<br />for a new idea.</h2>
+                  <p className={styles.eyebrow}>GROW AT YOUR OWN PACE</p>
+                  <h3>Make room<br />for a new idea.</h3>
                   <p className={styles.heroDescription}>
-                    Thoughtful tools for the things you&apos;re ready to grow.
+                    Thoughtful things for everything you&apos;re ready to grow.
                   </p>
                   <span className={styles.heroButton}>
                     Explore the collection <span aria-hidden="true">↗</span>
                   </span>
                 </div>
-                <div className={styles.artwork} aria-hidden="true">
-                  <div className={styles.artGlow} />
-                  <svg viewBox="0 0 240 190" fill="none">
-                    <path
-                      d="M119 157c-38-11-55-39-45-72 7-23 27-44 53-59 30 18 52 41 58 66 8 34-15 58-66 65Z"
-                      fill="var(--primary)"
-                      fillOpacity=".86"
-                    />
-                    <path
-                      d="M122 151c-2-34-1-63 7-107M126 111c-15-17-28-25-44-31m48 48c15-19 28-28 47-34"
-                      stroke="var(--card)"
-                      strokeLinecap="round"
-                      strokeWidth="4"
-                    />
-                    <circle cx="53" cy="58" r="13" fill="var(--accent-foreground)" fillOpacity=".5" />
-                    <circle cx="188" cy="45" r="8" fill="var(--primary)" fillOpacity=".38" />
-                    <circle cx="190" cy="142" r="16" fill="var(--accent-foreground)" fillOpacity=".3" />
-                    <path d="M38 129c8-9 16-9 24 0m118-93c7-8 14-8 21 0" stroke="var(--primary)" strokeLinecap="round" strokeWidth="3" />
+                <div className={styles.artwork} aria-label="Flower illustration">
+                  <svg viewBox="0 0 300 230" role="img" aria-labelledby="flower-title">
+                    <title id="flower-title">Illustrated flowers in a vase</title>
+                    <path d="M149 163c-2-52-5-81-7-119m8 74c-22-29-43-42-68-47m70 73c18-35 42-53 68-62" className={styles.stem} />
+                    <path d="M140 112c-26-23-44-30-63-31 7 22 22 37 60 41m20 11c22-30 41-42 63-48-4 23-19 42-58 57" className={styles.leaf} />
+                    <path d="M94 174h111l-13 39c-23 13-63 13-85 0l-13-39Z" className={styles.vase} />
+                    <path d="M101 184h96" className={styles.vaseLine} />
+                    <g className={styles.flowerOne}>
+                      <ellipse cx="142" cy="39" rx="11" ry="19" />
+                      <ellipse cx="142" cy="39" rx="11" ry="19" transform="rotate(60 142 39)" />
+                      <ellipse cx="142" cy="39" rx="11" ry="19" transform="rotate(120 142 39)" />
+                      <circle cx="142" cy="39" r="8" />
+                    </g>
+                    <g className={styles.flowerTwo}>
+                      <ellipse cx="77" cy="66" rx="10" ry="17" />
+                      <ellipse cx="77" cy="66" rx="10" ry="17" transform="rotate(60 77 66)" />
+                      <ellipse cx="77" cy="66" rx="10" ry="17" transform="rotate(120 77 66)" />
+                      <circle cx="77" cy="66" r="7" />
+                    </g>
+                    <g className={styles.flowerThree}>
+                      <ellipse cx="218" cy="84" rx="10" ry="17" />
+                      <ellipse cx="218" cy="84" rx="10" ry="17" transform="rotate(60 218 84)" />
+                      <ellipse cx="218" cy="84" rx="10" ry="17" transform="rotate(120 218 84)" />
+                      <circle cx="218" cy="84" r="7" />
+                    </g>
                   </svg>
                   <span className={styles.artTag}>A little more you</span>
                 </div>
-              </main>
+              </div>
 
-              <section className={styles.featureRow} aria-label="Page highlights">
-                <div className={styles.featureCard}>
-                  <span className={styles.featureMark}>01</span>
-                  <span><b>Made with care</b><small>Little details, considered.</small></span>
-                </div>
-                <div className={`${styles.featureCard} ${styles.secondaryFeature}`}>
-                  <span className={styles.featureMark}>02</span>
-                  <span><b>Room to grow</b><small>Built for your next chapter.</small></span>
-                </div>
-                <div className={styles.codeCard}>
-                  <span className={styles.codeHeader}><i /><i /><i /><small>hero.tsx</small></span>
-                  <code><span className={styles.codeNumber}>01</span><span className={styles.typingLine}>const page = &lt;Studio /&gt;</span></code>
-                </div>
-              </section>
-            </div>
+              <div className={styles.featureRow} aria-label="Three website feature cards">
+                <article className={styles.featureCard}>
+                  <span className={`${styles.featureMark} ${styles.markPink}`}>01</span>
+                  <span className={styles.featureCopy}><b>Made with care</b><small>Little details, considered.</small></span>
+                </article>
+                <article className={styles.featureCard}>
+                  <span className={`${styles.featureMark} ${styles.markLilac}`}>02</span>
+                  <span className={styles.featureCopy}><b>Room to grow</b><small>Space for what comes next.</small></span>
+                </article>
+                <article className={styles.featureCard}>
+                  <span className={`${styles.featureMark} ${styles.markGreen}`}>03</span>
+                  <span className={styles.featureCopy}><b>Ready to bloom</b><small>Made for your next idea.</small></span>
+                </article>
+              </div>
+
+              <div className={styles.codeCard} aria-label="Source code preview">
+                <span className={styles.codeHeader}><i /><i /><i /><b>hero.tsx</b></span>
+                <code><span>01</span><span className={styles.typingLine}>const hero = &lt;Bloom /&gt;;</span></code>
+                <code><span>02</span><span>export default hero;</span></code>
+              </div>
+            </section>
 
             <span className={styles.publishedBadge}>
               <Check aria-hidden="true" />
@@ -144,7 +158,7 @@ export function BuildStudio() {
           </div>
 
           <span className={`${styles.assetFlight} ${styles.templateFlight}`} aria-hidden="true">
-            <PanelsTopLeft /> Template
+            <PanelsTopLeft /> Website template
           </span>
           <span className={`${styles.assetFlight} ${styles.kitFlight}`} aria-hidden="true">
             <Layers3 /> UI kit
@@ -153,22 +167,22 @@ export function BuildStudio() {
             <Shapes /> Illustration
           </span>
           <span className={`${styles.assetFlight} ${styles.codeFlight}`} aria-hidden="true">
-            <Code2 /> Code block
+            <Code2 /> Source code
           </span>
 
           {!reduceMotion && (
             <motion.div
               className={styles.cursor}
-              initial={{ left: "11%", top: "27%" }}
+              initial={{ left: "11%", top: "29%" }}
               animate={{
-                left: ["11%", "11%", "55%", "11%", "46%", "11%", "78%", "11%", "80%", "11%"],
-                top: ["27%", "27%", "48%", "43%", "15%", "58%", "48%", "73%", "82%", "27%"],
+                left: ["11%", "11%", "56%", "11%", "46%", "11%", "78%", "11%", "78%", "86%", "86%", "11%"],
+                top: ["29%", "29%", "46%", "45%", "17%", "60%", "44%", "77%", "92%", "10%", "10%", "29%"],
               }}
               transition={{
-                duration: 8,
+                duration: 12.5,
                 repeat: Infinity,
                 ease: "linear",
-                times: [0, 0.08, 0.2, 0.28, 0.4, 0.49, 0.62, 0.71, 0.85, 1],
+                times: [0, 0.02, 0.1, 0.12, 0.2, 0.22, 0.3, 0.32, 0.4, 0.72, 0.96, 1],
               }}
               aria-hidden="true"
             >
@@ -177,6 +191,12 @@ export function BuildStudio() {
           )}
         </div>
       </div>
+
+      <ol className={styles.steps} aria-label="Build steps">
+        <li className={styles.stepPick}><span>1</span>Pick assets</li>
+        <li className={styles.stepAssemble}><span>2</span>Assemble</li>
+        <li className={styles.stepPublish}><span>3</span>Publish</li>
+      </ol>
     </section>
   );
 }
